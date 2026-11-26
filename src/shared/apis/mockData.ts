@@ -680,7 +680,7 @@ const mockOrderList = {
         {
           shipmentId: "SHP-028-1",
           shipmentNo: "SHIP-20250201-028-1",
-          status: { name: "SHIPPED", description: "Shipped" },
+          status: { name: "DELIVERED", description: "Delivered" },
         },
         {
           shipmentId: "SHP-028-2",
@@ -690,7 +690,7 @@ const mockOrderList = {
         {
           shipmentId: "SHP-028-3",
           shipmentNo: "SHIP-20250201-028-3",
-          status: { name: "SHIPPED", description: "Shipped" },
+          status: { name: "DELIVERED", description: "Delivered" },
         },
       ],
       status: { name: "COMPLETED", description: "Completed" },
@@ -733,7 +733,7 @@ const mockOrderList = {
       recipientName: "Olivia Bennett",
       recipientPhone: "+82-10-5555-0123",
       shipments: [],
-      status: { name: "COMPLETED", description: "Completed" },
+      status: { name: "COLLECTED", description: "Collected" },
     },
     // GM KR INTELLIGENT EYEWEAR Store Pickup — Prepared, 시리얼 대기 (Completed 전)
     {
@@ -753,7 +753,7 @@ const mockOrderList = {
       recipientName: "Olivia Bennett",
       recipientPhone: "+82-10-5555-0123",
       shipments: [],
-      status: { name: "COMPLETED", description: "Completed" },
+      status: { name: "COLLECTED", description: "Collected" },
     },
     // 프로모션(GWP) 적용 + Pending 주문 — Cancel Order 시 GWP 선택 불가 · 자동 취소 확인용
     {
@@ -2520,13 +2520,12 @@ const mockIntelligentEyewearOrderDetail = {
 };
 
 // --- GM US INTELLIGENT EYEWEAR 시리얼 노출 확인용 (ORD-20250201-028) ---
-// - IE 01 x2 + IE 02 x1 + 일반 선글라스 x1, Shipment 2건으로 분할
 // - 제품 구성 · 출고 3건은 IE_SERIAL_028_ITEMS 주석 참고
+// - 출고 3건 모두 Delivered → 주문 Completed (전체 배송완료), 반품 · 교환은 배송완료 건 기준
 //   · 0281 / 0282 → 반품 2건, 0283(렌즈 묶음 출고분) → 교환 EXC-028-1, IE 02 0920114 → 교환 EXC-028-2
 // - 교환 EXC-028-1 Exchanged: 회수 0283 → 새 unit 0960281 출고(Shipped)
 // - 교환 EXC-028-2 Received: 회수 IE 02 0920114 대기("Available after Inspected"), 교환 출고 없음
 // - 재출고 RS-028-1 Shipped(새 unit 0970281) / RS-028-2 Picking Requested(대기)
-// - SHIP-028-2 (Picking Requested): IE 02 x1 → 시리얼 미채번, "Available after Shipped"
 const IE_SERIAL_ORDER_ITEMS = [
   {
     ...IE_ORDER_ITEMS[0],
@@ -2657,8 +2656,8 @@ const mockIeSerialOrderDetail = {
       id: "SHP-028-1",
       shipmentNo: "SHIP-20250201-028-1",
       wmsNo: "WMS-028-1",
-      status: { name: "SHIPPED", description: "Shipped" },
-      event: "SHIPPED",
+      status: { name: "DELIVERED", description: "Delivered" },
+      event: "DELIVERED",
       items: [
         toIeShipmentItem(
           { ...IE_SERIAL_028_ITEMS[0], shipmentQuantity: 2 },
@@ -2692,8 +2691,8 @@ const mockIeSerialOrderDetail = {
       id: "SHP-028-3",
       shipmentNo: "SHIP-20250201-028-3",
       wmsNo: "WMS-028-3",
-      status: { name: "SHIPPED", description: "Shipped" },
-      event: "SHIPPED",
+      status: { name: "DELIVERED", description: "Delivered" },
+      event: "DELIVERED",
       items: [
         toIeShipmentItem(IE_SERIAL_028_ITEMS[2], 1, ["GIE1B7M0920114"]),
         toIeShipmentItem(IE_SERIAL_028_ITEMS[3], 1),
@@ -2719,7 +2718,11 @@ const makeIeStorePickupOrderDetail = (
   originOrderNo: `GM-${orderId.slice(4).replace(/-/g, "")}`,
   purchaseNo: `PUR-${orderId.slice(-3)}`,
   receiveMethod: "Store Pickup",
-  status: { name: "COMPLETED", description: "Completed" },
+  // 주문 Completed 는 매장픽업 완료(completeByStorePickup) 시점 → 그 전은 Collected
+  status:
+    status.name === "COMPLETED"
+      ? { name: "COMPLETED", description: "Completed" }
+      : { name: "COLLECTED", description: "Collected" },
   items: [{ ...IE_SERIAL_ORDER_ITEMS[0], price: 790000, subTotal: 1580000 }],
   payments: [
     {

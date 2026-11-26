@@ -13,6 +13,11 @@ import { Controller, useForm } from "react-hook-form";
 import { FormProvider } from "react-hook-form";
 
 import usePostExportExcel from "@/features/export-order/hooks/usePostExportExcel";
+import {
+  ExportType,
+  buildExportRows,
+  downloadExportExcel,
+} from "@/features/export-order/modules/prototypeExport";
 import { PeriodPickerField } from "@/features/integrated-order-list/components/PeriodPickerField";
 
 import ContentDialog from "@/shared/components/dialog/ContentDialog";
@@ -24,6 +29,8 @@ import {
 import { useTimezoneStore } from "@/shared/stores/useTimezoneStore";
 import { useUserPermissionStore } from "@/shared/stores/useUserPermissionStore";
 import { downloadBlobFile } from "@/shared/utils/downloadUtils";
+
+const isPrototype = process.env.NEXT_PUBLIC_PROTOTYPE_MODE === "true";
 
 export default function ExportOrder() {
   const { timezone } = useTimezoneStore();
@@ -101,6 +108,18 @@ export default function ExportOrder() {
     purposeMessage.trim().length === 0;
 
   const onSubmit = () => {
+    // 프로토타입: 목데이터로 Serial No 포함 엑셀 생성 (암호화 없음)
+    if (isPrototype) {
+      buildExportRows(methods.getValues("exportType") as ExportType).then(
+        (rows) => {
+          downloadExportExcel(rows);
+          methods.setValue("password", "");
+          methods.setValue("purposeMessage", "");
+          setOpen(false);
+        },
+      );
+      return;
+    }
     const requestData = {
       exportType: methods.getValues("exportType"),
       from: methods.getValues("period")[0].toISOString(),
