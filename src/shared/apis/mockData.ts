@@ -656,6 +656,105 @@ const mockOrderList = {
       ],
       status: { name: "COMPLETED", description: "Completed" },
     },
+    // GM US INTELLIGENT EYEWEAR 시리얼 노출 확인용 — 변색렌즈 포함(Lens 태그), 출고 3건 + 반품·교환·재출고
+    {
+      brand: { name: "GENTLE_MONSTER", description: "GM" },
+      channelType: {
+        name: "GM_Official_US",
+        description: "GM_Official_US",
+      },
+      corporation: "US",
+      orderId: "ORD-20250201-028",
+      orderType: { name: "NORMAL", description: "Normal" },
+      tags: "Lens",
+      receiveMethod: "Delivery",
+      orderedAt: threeDaysAgo,
+      ordererEmail: "olivia.bennett@example.com",
+      ordererName: "Olivia Bennett",
+      ordererPhone: "+1-555-0123",
+      originOrderNo: "GM-2025020128",
+      purchaseNo: "PUR-028",
+      recipientName: "Olivia Bennett",
+      recipientPhone: "+1-555-0123",
+      shipments: [
+        {
+          shipmentId: "SHP-028-1",
+          shipmentNo: "SHIP-20250201-028-1",
+          status: { name: "SHIPPED", description: "Shipped" },
+        },
+        {
+          shipmentId: "SHP-028-2",
+          shipmentNo: "SHIP-20250201-028-2",
+          status: { name: "DELIVERED", description: "Delivered" },
+        },
+        {
+          shipmentId: "SHP-028-3",
+          shipmentNo: "SHIP-20250201-028-3",
+          status: { name: "SHIPPED", description: "Shipped" },
+        },
+      ],
+      status: { name: "COMPLETED", description: "Completed" },
+    },
+    // GM KR INTELLIGENT EYEWEAR Store Pickup — Completed, 시리얼 노출
+    {
+      brand: { name: "GENTLE_MONSTER", description: "GM" },
+      channelType: { name: "GM_Official_KR", description: "GM_Official_KR" },
+      corporation: "KR",
+      orderId: "ORD-20250201-029",
+      orderType: { name: "NORMAL", description: "Normal" },
+      tags: "",
+      receiveMethod: "Store Pickup",
+      orderedAt: threeDaysAgo,
+      ordererEmail: "olivia.bennett@example.com",
+      ordererName: "Olivia Bennett",
+      ordererPhone: "+82-10-5555-0123",
+      originOrderNo: "GM-2025020029",
+      purchaseNo: "PUR-029",
+      recipientName: "Olivia Bennett",
+      recipientPhone: "+82-10-5555-0123",
+      shipments: [],
+      status: { name: "COMPLETED", description: "Completed" },
+    },
+    // GM KR INTELLIGENT EYEWEAR Store Pickup — Pickup Requested, 시리얼 대기
+    {
+      brand: { name: "GENTLE_MONSTER", description: "GM" },
+      channelType: { name: "GM_Official_KR", description: "GM_Official_KR" },
+      corporation: "KR",
+      orderId: "ORD-20250201-030",
+      orderType: { name: "NORMAL", description: "Normal" },
+      tags: "",
+      receiveMethod: "Store Pickup",
+      orderedAt: threeDaysAgo,
+      ordererEmail: "olivia.bennett@example.com",
+      ordererName: "Olivia Bennett",
+      ordererPhone: "+82-10-5555-0123",
+      originOrderNo: "GM-2025020030",
+      purchaseNo: "PUR-030",
+      recipientName: "Olivia Bennett",
+      recipientPhone: "+82-10-5555-0123",
+      shipments: [],
+      status: { name: "COMPLETED", description: "Completed" },
+    },
+    // GM KR INTELLIGENT EYEWEAR Store Pickup — Prepared, 시리얼 대기 (Completed 전)
+    {
+      brand: { name: "GENTLE_MONSTER", description: "GM" },
+      channelType: { name: "GM_Official_KR", description: "GM_Official_KR" },
+      corporation: "KR",
+      orderId: "ORD-20250201-031",
+      orderType: { name: "NORMAL", description: "Normal" },
+      tags: "",
+      receiveMethod: "Store Pickup",
+      orderedAt: threeDaysAgo,
+      ordererEmail: "olivia.bennett@example.com",
+      ordererName: "Olivia Bennett",
+      ordererPhone: "+82-10-5555-0123",
+      originOrderNo: "GM-2025020031",
+      purchaseNo: "PUR-031",
+      recipientName: "Olivia Bennett",
+      recipientPhone: "+82-10-5555-0123",
+      shipments: [],
+      status: { name: "COMPLETED", description: "Completed" },
+    },
     // 프로모션(GWP) 적용 + Pending 주문 — Cancel Order 시 GWP 선택 불가 · 자동 취소 확인용
     {
       brand: { name: "NUFLAAT", description: "NUF" },
@@ -679,12 +778,102 @@ const mockOrderList = {
       shipments: [],
       status: { name: "PENDING", description: "Pending" },
     },
+    // 반품 배송비를 고객이 추가결제한 주문 — 반품 확정(Refunded)
+    {
+      brand: { name: "NUFLAAT", description: "NUF" },
+      channelType: {
+        name: "NUF_Official_KR",
+        description: "NUF_Official_KR",
+      },
+      corporation: "KR",
+      orderId: "ORD-20250201-025",
+      orderType: { name: "NORMAL", description: "Normal" },
+      tags: "",
+      receiveMethod: "Delivery",
+      orderedAt: threeDaysAgo,
+      ordererEmail: "minji.han@example.com",
+      ordererName: "Minji Han",
+      ordererPhone: "+82-10-5555-0125",
+      originOrderNo: "NF-2025020125",
+      purchaseNo: "PUR-025",
+      recipientName: "Minji Han",
+      recipientPhone: "+82-10-5555-0125",
+      shipments: [
+        {
+          shipmentId: "SHP-025",
+          shipmentNo: "SHIP-20250201-025",
+          status: { name: "DELIVERED", description: "Delivered" },
+          trackingNo: "600123456025",
+        },
+      ],
+      status: { name: "COMPLETED", description: "Completed" },
+    },
+    // 반품 배송비를 고객이 추가결제한 주문 — 반품 확정 전(Pickup Requested)
+    {
+      brand: { name: "NUFLAAT", description: "NUF" },
+      channelType: {
+        name: "NUF_Official_KR",
+        description: "NUF_Official_KR",
+      },
+      corporation: "KR",
+      orderId: "ORD-20250201-026",
+      orderType: { name: "NORMAL", description: "Normal" },
+      tags: "",
+      receiveMethod: "Delivery",
+      orderedAt: threeDaysAgo,
+      ordererEmail: "doyun.lee@example.com",
+      ordererName: "Doyun Lee",
+      ordererPhone: "+82-10-5555-0126",
+      originOrderNo: "NF-2025020126",
+      purchaseNo: "PUR-026",
+      recipientName: "Doyun Lee",
+      recipientPhone: "+82-10-5555-0126",
+      shipments: [
+        {
+          shipmentId: "SHP-026",
+          shipmentNo: "SHIP-20250201-026",
+          status: { name: "DELIVERED", description: "Delivered" },
+          trackingNo: "600123456026",
+        },
+      ],
+      status: { name: "COMPLETED", description: "Completed" },
+    },
+    // 반품 배송비를 환불금에서 차감한 주문 — 반품 확정(Refunded)
+    {
+      brand: { name: "NUFLAAT", description: "NUF" },
+      channelType: {
+        name: "NUF_Official_KR",
+        description: "NUF_Official_KR",
+      },
+      corporation: "KR",
+      orderId: "ORD-20250201-027",
+      orderType: { name: "NORMAL", description: "Normal" },
+      tags: "",
+      receiveMethod: "Delivery",
+      orderedAt: threeDaysAgo,
+      ordererEmail: "seoyeon.choi@example.com",
+      ordererName: "Seoyeon Choi",
+      ordererPhone: "+82-10-5555-0127",
+      originOrderNo: "NF-2025020127",
+      purchaseNo: "PUR-027",
+      recipientName: "Seoyeon Choi",
+      recipientPhone: "+82-10-5555-0127",
+      shipments: [
+        {
+          shipmentId: "SHP-027",
+          shipmentNo: "SHIP-20250201-027",
+          status: { name: "DELIVERED", description: "Delivered" },
+          trackingNo: "600123456027",
+        },
+      ],
+      status: { name: "COMPLETED", description: "Completed" },
+    },
   ],
   isFirst: true,
   isLast: true,
   pageNumber: 0,
   pageSize: 25,
-  totalCount: 24,
+  totalCount: 27,
   totalPages: 1,
 };
 
@@ -843,12 +1032,81 @@ const mockReturnList = {
       reason: "Wrong item received",
       status: { name: "REFUNDED", description: "Refunded" },
     },
+    {
+      brand: { name: "NUFLAAT", description: "NUF" },
+      channelType: {
+        name: "NUF_Official_KR",
+        description: "NUF_Official_KR",
+      },
+      corporation: "KR",
+      claimId: "CLM-RTN-025",
+      orderId: "ORD-20250201-025",
+      returnId: "RTN-025",
+      returnNo: "RTN-NO-20250201-025",
+      originOrderNo: "NF-2025020125",
+      purchaseNo: "PUR-025",
+      createdAt: twoDaysAgo,
+      ordererEmail: "minji.han@example.com",
+      ordererName: "Minji Han",
+      ordererPhone: "+82-10-5555-0125",
+      recipientName: "Minji Han",
+      recipientPhone: "+82-10-5555-0125",
+      reason: "Changed my mind",
+      pickupTrackingNo: "600123456025",
+      status: { name: "REFUNDED", description: "Refunded" },
+    },
+    {
+      brand: { name: "NUFLAAT", description: "NUF" },
+      channelType: {
+        name: "NUF_Official_KR",
+        description: "NUF_Official_KR",
+      },
+      corporation: "KR",
+      claimId: "CLM-RTN-026",
+      orderId: "ORD-20250201-026",
+      returnId: "RTN-026",
+      returnNo: "RTN-NO-20250201-026",
+      originOrderNo: "NF-2025020126",
+      purchaseNo: "PUR-026",
+      createdAt: yesterday,
+      ordererEmail: "doyun.lee@example.com",
+      ordererName: "Doyun Lee",
+      ordererPhone: "+82-10-5555-0126",
+      recipientName: "Doyun Lee",
+      recipientPhone: "+82-10-5555-0126",
+      reason: "Changed my mind",
+      pickupTrackingNo: "600123456026",
+      status: { name: "PICKUP_REQUESTED", description: "Pickup Requested" },
+    },
+    {
+      brand: { name: "NUFLAAT", description: "NUF" },
+      channelType: {
+        name: "NUF_Official_KR",
+        description: "NUF_Official_KR",
+      },
+      corporation: "KR",
+      claimId: "CLM-RTN-027",
+      orderId: "ORD-20250201-027",
+      returnId: "RTN-027",
+      returnNo: "RTN-NO-20250201-027",
+      originOrderNo: "NF-2025020127",
+      purchaseNo: "PUR-027",
+      createdAt: twoDaysAgo,
+      ordererEmail: "seoyeon.choi@example.com",
+      ordererName: "Seoyeon Choi",
+      ordererPhone: "+82-10-5555-0127",
+      recipientName: "Seoyeon Choi",
+      recipientPhone: "+82-10-5555-0127",
+      reason: "Changed my mind",
+      pickupTrackingNo: "600123456027",
+      status: { name: "REFUNDED", description: "Refunded" },
+    },
   ],
   isFirst: true,
   isLast: true,
   pageNumber: 0,
   pageSize: 25,
-  totalCount: 7,
+  totalCount: 10,
   totalPages: 1,
 };
 
@@ -2250,6 +2508,9 @@ const mockIntelligentEyewearOrderDetail = {
           shipmentQuantity: 1,
           shippedQuantity: 1,
           canceledQuantity: 0,
+          // INTELLIGENT EYEWEAR 만 시리얼 채번 (수량별 1개)
+          serialNumbers:
+            category === "INTELLIGENT EYEWEAR" ? ["GIE1A2K0910023"] : undefined,
           components,
           products: [],
         }),
@@ -2257,6 +2518,263 @@ const mockIntelligentEyewearOrderDetail = {
     },
   ],
 };
+
+// --- GM US INTELLIGENT EYEWEAR 시리얼 노출 확인용 (ORD-20250201-028) ---
+// - IE 01 x2 + IE 02 x1 + 일반 선글라스 x1, Shipment 2건으로 분할
+// - 제품 구성 · 출고 3건은 IE_SERIAL_028_ITEMS 주석 참고
+//   · 0281 / 0282 → 반품 2건, 0283(렌즈 묶음 출고분) → 교환 EXC-028-1, IE 02 0920114 → 교환 EXC-028-2
+// - 교환 EXC-028-1 Exchanged: 회수 0283 → 새 unit 0960281 출고(Shipped)
+// - 교환 EXC-028-2 Received: 회수 IE 02 0920114 대기("Available after Inspected"), 교환 출고 없음
+// - 재출고 RS-028-1 Shipped(새 unit 0970281) / RS-028-2 Picking Requested(대기)
+// - SHIP-028-2 (Picking Requested): IE 02 x1 → 시리얼 미채번, "Available after Shipped"
+const IE_SERIAL_ORDER_ITEMS = [
+  {
+    ...IE_ORDER_ITEMS[0],
+    orderItemId: "OI-028-1",
+    originItemId: "ORIG-028-1",
+    orderedQuantity: 2,
+    shipmentQuantity: 2,
+    shippedQuantity: 2,
+    allocateQuantity: 2,
+    subTotal: 1198,
+  },
+  {
+    ...IE_ORDER_ITEMS[0],
+    orderItemId: "OI-028-2",
+    originItemId: "ORIG-028-2",
+    sku: "S11009002",
+    productCode: "11009002",
+    productName: "GM X GOOGLE SMART GLASSES 02",
+    upcCode: "8809123459002",
+    sequence: 2,
+    shippedQuantity: 0,
+    price: 649,
+    subTotal: 649,
+  },
+  { ...IE_ORDER_ITEMS[1], orderItemId: "OI-028-3", sequence: 3 },
+];
+
+const toIeShipmentItem = (
+  item: {
+    orderItemId: string;
+    originItemId: string;
+    sku: string;
+    productCode: string;
+    productName: string;
+    sequence: number;
+    shipmentQuantity: number;
+    components?: unknown[];
+  },
+  shippedQuantity: number,
+  serialNumbers?: string[],
+) => ({
+  shipmentItemId: `SI-${item.orderItemId}`,
+  orderItemId: item.orderItemId,
+  originItemId: item.originItemId,
+  sku: item.sku,
+  productCode: item.productCode,
+  productName: item.productName,
+  category: (item as { category?: string }).category,
+  thumbnailUrl: "",
+  sequence: item.sequence,
+  shipmentQuantity: item.shipmentQuantity,
+  shippedQuantity,
+  canceledQuantity: 0,
+  serialNumbers,
+  components: item.components,
+  products: [],
+});
+
+// 028 제품 구성 (Lens 태그 주문)
+// - IE 01 (S11009001) x3 — 변색렌즈 없음
+// - IE 01 (S11009001) x1 + 변색렌즈 — 동일 SKU 별도 주문 라인, 렌즈는 패키지처럼 하위 구성품(└)으로 묶임
+// - IE 02 (S11009002) x1, GM Sunglasses x1 — 다른 SKU
+// 출고 3건
+// - SHIP-028-1: IE 01 x2 (변색 없이 제품만) → 0281 / 0282
+// - SHIP-028-2: 같은 SKU IE 01 렌즈 미포함 x1(0284) + 렌즈 포함 x1(0283) 함께 출고
+//   → 시리얼 표는 같은 SKU 로 합쳐서 1/2, 2/2 노출 (렌즈는 IE 아님 → 시리얼 대상 아님)
+// - SHIP-028-3: IE 02 x1 + 선글라스 x1 (다른 SKU 1개씩) → IE 02 0920114
+const IE_SERIAL_028_ITEMS = [
+  {
+    ...IE_SERIAL_ORDER_ITEMS[0],
+    orderItemId: "OI-028-1",
+    originItemId: "ORIG-028-1",
+    sequence: 1,
+    orderedQuantity: 3,
+    shipmentQuantity: 3,
+    shippedQuantity: 3,
+    allocateQuantity: 3,
+    subTotal: 1797,
+  },
+  {
+    ...IE_SERIAL_ORDER_ITEMS[0],
+    orderItemId: "OI-028-4",
+    originItemId: "ORIG-028-4",
+    sequence: 2,
+    orderedQuantity: 1,
+    shipmentQuantity: 1,
+    shippedQuantity: 1,
+    allocateQuantity: 1,
+    subTotal: 599,
+    // 변색렌즈: 제품당 부가제품(component) → 패키지처럼 "└" 하위 row 로 노출
+    components: [
+      {
+        sku: "S11900101",
+        productCode: "11900101",
+        productName: "GM X GOOGLE PHOTOCHROMIC LENS (GREY)",
+        category: "LENS",
+        price: 150,
+        quantity: 1,
+        shipmentQuantity: 1,
+        canceledQuantity: 0,
+        returnedQuantity: 0,
+        reshippedQuantity: 0,
+      },
+    ],
+  },
+  {
+    ...IE_SERIAL_ORDER_ITEMS[1],
+    sequence: 3,
+    shippedQuantity: 1,
+  },
+  { ...IE_SERIAL_ORDER_ITEMS[2], sequence: 4 },
+];
+
+const mockIeSerialOrderDetail = {
+  ...mockIntelligentEyewearOrderDetail,
+  orderId: "ORD-20250201-028",
+  originOrderNo: "GM-2025020128",
+  purchaseNo: "PUR-028",
+  tags: "Lens",
+  status: { name: "COMPLETED", description: "Completed" },
+  items: IE_SERIAL_028_ITEMS,
+  payments: [
+    { ...mockIntelligentEyewearOrderDetail.payments[0], paidAmount: 3485 },
+  ],
+  shipments: [
+    {
+      ...mockIntelligentEyewearOrderDetail.shipments[0],
+      id: "SHP-028-1",
+      shipmentNo: "SHIP-20250201-028-1",
+      wmsNo: "WMS-028-1",
+      status: { name: "SHIPPED", description: "Shipped" },
+      event: "SHIPPED",
+      items: [
+        toIeShipmentItem(
+          { ...IE_SERIAL_028_ITEMS[0], shipmentQuantity: 2 },
+          2,
+          ["GIE1A2K0910281", "GIE1A2K0910282"],
+        ),
+      ],
+    },
+    {
+      ...mockIntelligentEyewearOrderDetail.shipments[0],
+      id: "SHP-028-2",
+      shipmentNo: "SHIP-20250201-028-2",
+      wmsNo: "WMS-028-2",
+      status: { name: "DELIVERED", description: "Delivered" },
+      event: "DELIVERED",
+      items: [
+        // 같은 SKU: 렌즈 미포함 IE 01 x1 + 렌즈 포함 IE 01 x1(components) 함께 출고
+        {
+          ...toIeShipmentItem(
+            { ...IE_SERIAL_028_ITEMS[0], shipmentQuantity: 1 },
+            1,
+            ["GIE1A2K0910284"],
+          ),
+          shipmentItemId: "SI-OI-028-1-2",
+        },
+        toIeShipmentItem(IE_SERIAL_028_ITEMS[1], 1, ["GIE1A2K0910283"]),
+      ],
+    },
+    {
+      ...mockIntelligentEyewearOrderDetail.shipments[0],
+      id: "SHP-028-3",
+      shipmentNo: "SHIP-20250201-028-3",
+      wmsNo: "WMS-028-3",
+      status: { name: "SHIPPED", description: "Shipped" },
+      event: "SHIPPED",
+      items: [
+        toIeShipmentItem(IE_SERIAL_028_ITEMS[2], 1, ["GIE1B7M0920114"]),
+        toIeShipmentItem(IE_SERIAL_028_ITEMS[3], 1),
+      ],
+    },
+  ],
+};
+
+// --- GM KR INTELLIGENT EYEWEAR Store Pickup 주문 (ORD-20250201-029 / 030) ---
+// - Receive Method = Store Pickup, shipments 없음 → Store Pickup Info 섹션에 시리얼 노출
+// - 시리얼은 Completed(고객 픽업 완료)일 때만 조회 가능
+// - 029: Completed → 시리얼 2개 노출 / 030: Pickup Requested · 031: Prepared → "Available after Completed"
+const makeIeStorePickupOrderDetail = (
+  orderId: string,
+  status: { name: string; description: string },
+  serialNumbers?: string[],
+) => ({
+  ...mockIeSerialOrderDetail,
+  brand: { name: "GENTLE_MONSTER", description: "GM" },
+  channelType: { name: "GM_Official_KR", description: "GM_Official_KR" },
+  corporation: "KR",
+  orderId,
+  originOrderNo: `GM-${orderId.slice(4).replace(/-/g, "")}`,
+  purchaseNo: `PUR-${orderId.slice(-3)}`,
+  receiveMethod: "Store Pickup",
+  status: { name: "COMPLETED", description: "Completed" },
+  items: [{ ...IE_SERIAL_ORDER_ITEMS[0], price: 790000, subTotal: 1580000 }],
+  payments: [
+    {
+      ...mockIntelligentEyewearOrderDetail.payments[0],
+      currency: "KRW",
+      paidAmount: 1580000,
+    },
+  ],
+  shipments: [],
+  storePickups: [
+    {
+      id: `SPU-${orderId.slice(4)}`,
+      event:
+        status.name === "PICKUP_REQUESTED"
+          ? "CREATE"
+          : status.name === "COMPLETED"
+            ? "COMPLETE"
+            : "PREPARE",
+      status,
+      updatedAt: now,
+      pickupStore: { storeCode: "GM-KR-HAUS", storeName: "HAUS DOSAN" },
+      items: [
+        {
+          storePickupItemId: `SPI-${orderId.slice(-3)}-1`,
+          orderItemId: IE_SERIAL_ORDER_ITEMS[0].orderItemId,
+          sku: IE_SERIAL_ORDER_ITEMS[0].sku,
+          productCode: IE_SERIAL_ORDER_ITEMS[0].productCode,
+          productName: IE_SERIAL_ORDER_ITEMS[0].productName,
+          category: "INTELLIGENT EYEWEAR",
+          quantity: 2,
+          serialNumbers,
+          thumbnailUrl: "",
+        },
+      ],
+    },
+  ],
+});
+
+const mockIeStorePickupCompletedOrderDetail = makeIeStorePickupOrderDetail(
+  "ORD-20250201-029",
+  { name: "COMPLETED", description: "Completed" },
+  ["GIE1A2K0950291", "GIE1A2K0950292"],
+);
+// Prepared: 창고→매장 출고 시 채번은 되었지만 Completed 전이라 조회 불가
+const mockIeStorePickupPreparedOrderDetail = makeIeStorePickupOrderDetail(
+  "ORD-20250201-031",
+  { name: "PREPARED", description: "Prepared" },
+  ["GIE1A2K0950311", "GIE1A2K0950312"],
+);
+// 프로토타입 상태 변경용 예시 시리얼 (Completed 전에는 화면에서 숨김)
+const mockIeStorePickupRequestedOrderDetail = makeIeStorePickupOrderDetail(
+  "ORD-20250201-030",
+  { name: "PICKUP_REQUESTED", description: "Pickup Requested" },
+  ["GIE1A2K0950301", "GIE1A2K0950302"],
+);
 
 const mockDirectDepositOrderDetail = {
   ...mockOrderDetail,
@@ -2311,6 +2829,153 @@ const mockDirectDepositOrderDetail = {
           dutyAmount: 0,
           transactionNo: "DD-20250201-018",
           note: "Shipping fee",
+        },
+      ],
+    },
+  ],
+};
+
+// --- 반품 배송비를 고객이 추가결제한 주문 상세 ---
+// 고객 귀책 반품 시 반품 배송비(5,000 KRW)를 환불금 차감 대신 별도 추가결제
+// - ORD-025 (반품 확정): Payment Info 에 Payment(추가결제 배송비) + Refund(상품 금액 전액) 노출
+// - ORD-026 (반품 확정 전): Payment Info 는 원 결제만, 배송비 납부 정보는 Return Detail 에 노출
+const ADDITIONAL_SHIPPING_FEE = 5000;
+const makeAdditionalShippingFeeOrder = (
+  n: string,
+  name: { fullName: string; firstName: string; lastName: string },
+  email: string,
+  phone: string,
+) => ({
+  ...mockOrderDetail,
+  orderId: `ORD-20250201-0${n}`,
+  originOrderNo: `NF-20250201${n}`,
+  purchaseNo: `PUR-0${n}`,
+  orderedAt: threeDaysAgo,
+  orderer: {
+    ...mockOrderDetail.orderer,
+    ...name,
+    email,
+    phone,
+    phoneCountryNo: "+82",
+  },
+  recipient: {
+    ...mockOrderDetail.recipient,
+    ...name,
+    phone,
+    phoneCountryNo: "+82",
+  },
+});
+
+const mockAdditionalShippingFeeRefundedOrderDetail = {
+  ...makeAdditionalShippingFeeOrder(
+    "25",
+    { fullName: "Minji Han", firstName: "Minji", lastName: "Han" },
+    "minji.han@example.com",
+    "10-5555-0125",
+  ),
+  payments: [
+    {
+      currency: "KRW",
+      method: "NAVER_PAY",
+      paidAmount: 620000,
+      paidAt: threeDaysAgo,
+      shippingFee: 0,
+      taxAmount: 0,
+      dutyAmount: 0,
+      transactionNo: "01a0320c-c5a5-16b4-57d6-80a3ed24f925",
+    },
+  ],
+  // 반품 확정 시 고객이 추가결제한 반품 배송비 — Payment Info 에 Type Refund, 양수 금액으로 기록
+  shippingFeeCharges: [
+    {
+      currency: "KRW",
+      method: "CREDIT_CARD",
+      amount: ADDITIONAL_SHIPPING_FEE,
+      chargedAt: yesterday,
+      transactionNo: "AP-20250201-025",
+      note: "Return shipping fee",
+    },
+  ],
+  refundPayments: [
+    {
+      createdBy: "cs.manager",
+      reason: "CHANGE_OF_MIND",
+      refundPayments: [
+        // 배송비를 별도 결제했으므로 상품 금액은 차감 없이 전액 환불
+        {
+          currency: "KRW",
+          method: "NAVER_PAY",
+          refundAmount: 620000,
+          refundAt: now,
+          shippingFee: 0,
+          taxAmount: 0,
+          dutyAmount: 0,
+          transactionNo: "01a0320c-c5a5-16b4-57d6-80a3ed24f925",
+          note: "CHANGE_OF_MIND",
+        },
+      ],
+    },
+  ],
+};
+
+const mockAdditionalShippingFeePendingOrderDetail = {
+  ...makeAdditionalShippingFeeOrder(
+    "26",
+    { fullName: "Doyun Lee", firstName: "Doyun", lastName: "Lee" },
+    "doyun.lee@example.com",
+    "10-5555-0126",
+  ),
+  // 반품 확정 전 — 원 결제만 노출 (추가결제 배송비는 확정 시 Payment 로 기록)
+  payments: [
+    {
+      currency: "KRW",
+      method: "NAVER_PAY",
+      paidAmount: 620000,
+      paidAt: threeDaysAgo,
+      shippingFee: 0,
+      taxAmount: 0,
+      dutyAmount: 0,
+      transactionNo: "01a0320c-c5a5-16b4-57d6-80a3ed24f926",
+    },
+  ],
+  refundPayments: [],
+};
+
+// - ORD-027 (반품 확정, 배송비 환불금 차감): 추가결제 없이 Refund 1건(상품 금액 − 배송비)만 노출
+const mockDeductShippingFeeRefundedOrderDetail = {
+  ...makeAdditionalShippingFeeOrder(
+    "27",
+    { fullName: "Seoyeon Choi", firstName: "Seoyeon", lastName: "Choi" },
+    "seoyeon.choi@example.com",
+    "10-5555-0127",
+  ),
+  payments: [
+    {
+      currency: "KRW",
+      method: "NAVER_PAY",
+      paidAmount: 620000,
+      paidAt: threeDaysAgo,
+      shippingFee: 0,
+      taxAmount: 0,
+      dutyAmount: 0,
+      transactionNo: "01a0320c-c5a5-16b4-57d6-80a3ed24f927",
+    },
+  ],
+  refundPayments: [
+    {
+      createdBy: "cs.manager",
+      reason: "CHANGE_OF_MIND",
+      refundPayments: [
+        // 반품 배송비(5,000)를 차감한 금액만 환불 → Note 에 배송비 코멘트 노출
+        {
+          currency: "KRW",
+          method: "NAVER_PAY",
+          refundAmount: 620000 - ADDITIONAL_SHIPPING_FEE,
+          refundAt: now,
+          shippingFee: ADDITIONAL_SHIPPING_FEE,
+          taxAmount: 0,
+          dutyAmount: 0,
+          transactionNo: "01a0320c-c5a5-16b4-57d6-80a3ed24f927",
         },
       ],
     },
@@ -2929,6 +3594,157 @@ const mockPromotionPendingOrderDetail = {
 
 // --- Return Detail Mock (ReturnDetailResponse[]) ---
 const mockReturnDetail = [
+  // GM US INTELLIGENT EYEWEAR 반품 (ORD-20250201-028) — 출고된 IE 01 x2 를 반품 2건으로 나눠 반품
+  // RTN-028 (Refunded): IE 01 1개 + 선글라스 → IE 시리얼 1개 노출, 선글라스는 시리얼 대상 아님
+  // RTN-028-2 (Received): IE 01 1개 → Refunded 전이라 "Available after Refunded"
+  {
+    returnId: "RTN-028",
+    returnNo: "RTN-NO-20250201-028",
+    claimId: "CLM-RTN-028",
+    orderId: "ORD-20250201-028",
+    originOrderNo: "GM-2025020128",
+    status: { name: "REFUNDED", description: "Refunded" },
+    claimFault: "CUSTOMER",
+    claimReason: "Changed my mind",
+    returnMethod: "DELIVERY",
+    claimRequesterType: "CUSTOMER",
+    claimCreatedBy: "olivia.bennett@example.com",
+    createdAt: yesterday,
+    updatedAt: now,
+    recipient: {
+      fullName: "Olivia Bennett",
+      firstName: "Olivia",
+      lastName: "Bennett",
+      phone: "555-0123",
+      phoneCountryNo: "+1",
+      address: {
+        line1: "123 Main Street",
+        line2: "Apt 4B",
+        city: "New York",
+        state: "NY",
+        postalCode: "10001",
+        countryType: "US",
+      },
+    },
+    delivery: {
+      carrierCode: "UPS",
+      trackingNo: "1Z999AA10123450280",
+      deliveryType: "RETURN",
+    },
+    trackingUrl: "https://www.ups.com/track?tracknum=1Z999AA10123450280",
+    items: [
+      {
+        productCode: "11009001",
+        productName: "GM X GOOGLE SMART GLASSES 01",
+        sku: "S11009001",
+        category: "INTELLIGENT EYEWEAR",
+        serialNumbers: ["GIE1A2K0910282"],
+        quantity: 1,
+        thumbnailUrl: "",
+        upcCode: "8809123459001",
+        gradeSummaries: {},
+      },
+      {
+        productCode: "11003422",
+        productName: "GM Sunglasses",
+        sku: "S11003422",
+        quantity: 1,
+        thumbnailUrl: "",
+        upcCode: "8809123456003",
+        gradeSummaries: {},
+      },
+    ],
+    claimItems: [
+      {
+        id: "CI-RTN-028-1",
+        orderItemId: "OI-028-1",
+        sku: "S11009001",
+        productCode: "11009001",
+        productName: "GM X GOOGLE SMART GLASSES 01",
+        thumbnailUrl: "",
+        quantity: 1,
+        cancelQuantity: 0,
+        components: [],
+        products: [],
+      },
+      {
+        id: "CI-RTN-028-2",
+        orderItemId: "OI-028-3",
+        sku: "S11003422",
+        productCode: "11003422",
+        productName: "GM Sunglasses",
+        thumbnailUrl: "",
+        quantity: 1,
+        cancelQuantity: 0,
+        components: [],
+        products: [],
+      },
+    ],
+  },
+  // RTN-028-2 (Received) — 시리얼 대기 상태 확인용
+  {
+    returnId: "RTN-028-2",
+    returnNo: "RTN-NO-20250201-028-2",
+    claimId: "CLM-RTN-028-2",
+    orderId: "ORD-20250201-028",
+    originOrderNo: "GM-2025020128",
+    status: { name: "RECEIVED", description: "Received" },
+    claimFault: "CUSTOMER",
+    claimReason: "Changed my mind",
+    returnMethod: "DELIVERY",
+    claimRequesterType: "CUSTOMER",
+    claimCreatedBy: "olivia.bennett@example.com",
+    createdAt: yesterday,
+    updatedAt: now,
+    recipient: {
+      fullName: "Olivia Bennett",
+      firstName: "Olivia",
+      lastName: "Bennett",
+      phone: "555-0123",
+      phoneCountryNo: "+1",
+      address: {
+        line1: "123 Main Street",
+        line2: "Apt 4B",
+        city: "New York",
+        state: "NY",
+        postalCode: "10001",
+        countryType: "US",
+      },
+    },
+    delivery: {
+      carrierCode: "UPS",
+      trackingNo: "1Z999AA10123450281",
+      deliveryType: "RETURN",
+    },
+    trackingUrl: "https://www.ups.com/track?tracknum=1Z999AA10123450281",
+    items: [
+      {
+        productCode: "11009001",
+        productName: "GM X GOOGLE SMART GLASSES 01",
+        sku: "S11009001",
+        category: "INTELLIGENT EYEWEAR",
+        serialNumbers: ["GIE1A2K0910281"],
+        quantity: 1,
+        thumbnailUrl: "",
+        upcCode: "8809123459001",
+        gradeSummaries: {},
+      },
+    ],
+    claimItems: [
+      {
+        id: "CI-RTN-028-2-1",
+        orderItemId: "OI-028-1",
+        sku: "S11009001",
+        productCode: "11009001",
+        productName: "GM X GOOGLE SMART GLASSES 01",
+        thumbnailUrl: "",
+        quantity: 1,
+        cancelQuantity: 0,
+        components: [],
+        products: [],
+      },
+    ],
+  },
   {
     returnId: "RTN-001",
     returnNo: "RTN-NO-20250201-001",
@@ -3449,6 +4265,242 @@ const mockReturnDetail = [
             quantity: 1,
           },
         ],
+      },
+    ],
+  },
+  {
+    returnId: "RTN-025",
+    returnNo: "RTN-NO-20250201-025",
+    claimId: "CLM-RTN-025",
+    orderId: "ORD-20250201-025",
+    originOrderNo: "NF-2025020125",
+    status: { name: "REFUNDED", description: "Refunded" },
+    claimFault: "CUSTOMER",
+    claimReason: "Changed my mind",
+    returnMethod: "Return with Pickup",
+    claimRequesterType: "CUSTOMER",
+    claimCreatedBy: "cs.manager@example.com",
+    createdAt: twoDaysAgo,
+    updatedAt: now,
+    // 반품/교환 배송비 및 납부 경로
+    shippingFee: {
+      amount: 5000,
+      currency: "KRW",
+      paymentRoute: "ADDITIONAL_PAYMENT",
+      method: "CREDIT_CARD",
+      transactionNo: "AP-20250201-025",
+      paidAt: yesterday,
+      paymentStatus: "PAID",
+    },
+    // 반품 상품 환불 정보
+    refund: {
+      productAmount: 620000,
+      currency: "KRW",
+      method: "NAVER_PAY",
+      transactionNo: "01a0320c-c5a5-16b4-57d6-80a3ed24f925",
+      refundedAt: now,
+      status: "REFUNDED",
+    },
+    recipient: {
+      fullName: "Minji Han",
+      firstName: "Minji",
+      lastName: "Han",
+      phone: "10-5555-0125",
+      phoneCountryNo: "+82",
+      address: {
+        line1: "17, Seongsui-ro 7-gil",
+        line2: "3F",
+        city: "Seongdong-gu",
+        state: "Seoul",
+        postalCode: "04780",
+        countryType: "KR",
+      },
+    },
+    delivery: {
+      carrierCode: "CJ",
+      trackingNo: "600123456025",
+      deliveryType: "RETURN",
+    },
+    trackingUrl: "",
+    items: [
+      {
+        productCode: "00000041",
+        productName: "웨이브 스푼&포크 듀오 세트",
+        sku: "B00000041",
+        quantity: 1,
+        thumbnailUrl: "",
+        upcCode: "8809123456001",
+        gradeSummaries: {},
+      },
+    ],
+    claimItems: [
+      {
+        id: "CI-RTN-025",
+        orderItemId: "OI-001",
+        sku: "B00000041",
+        productCode: "00000041",
+        productName: "웨이브 스푼&포크 듀오 세트",
+        thumbnailUrl: "",
+        quantity: 1,
+        cancelQuantity: 0,
+        components: [],
+        products: [],
+      },
+    ],
+  },
+  {
+    returnId: "RTN-026",
+    returnNo: "RTN-NO-20250201-026",
+    claimId: "CLM-RTN-026",
+    orderId: "ORD-20250201-026",
+    originOrderNo: "NF-2025020126",
+    status: { name: "PICKUP_REQUESTED", description: "Pickup Requested" },
+    claimFault: "CUSTOMER",
+    claimReason: "Changed my mind",
+    returnMethod: "Return with Pickup",
+    claimRequesterType: "CUSTOMER",
+    claimCreatedBy: "cs.manager@example.com",
+    createdAt: yesterday,
+    updatedAt: now,
+    // 반품/교환 배송비 및 납부 경로
+    shippingFee: {
+      amount: 5000,
+      currency: "KRW",
+      paymentRoute: "ADDITIONAL_PAYMENT",
+      method: "CREDIT_CARD",
+      transactionNo: "AP-20250201-026",
+      paidAt: yesterday,
+      paymentStatus: "PAID",
+    },
+    // 반품 상품 환불 정보 — 확정 전이므로 예정 금액
+    refund: {
+      productAmount: 620000,
+      currency: "KRW",
+      method: "NAVER_PAY",
+      transactionNo: "01a0320c-c5a5-16b4-57d6-80a3ed24f926",
+      status: "EXPECTED",
+    },
+    recipient: {
+      fullName: "Doyun Lee",
+      firstName: "Doyun",
+      lastName: "Lee",
+      phone: "10-5555-0126",
+      phoneCountryNo: "+82",
+      address: {
+        line1: "17, Seongsui-ro 7-gil",
+        line2: "3F",
+        city: "Seongdong-gu",
+        state: "Seoul",
+        postalCode: "04780",
+        countryType: "KR",
+      },
+    },
+    delivery: {
+      carrierCode: "CJ",
+      trackingNo: "600123456026",
+      deliveryType: "RETURN",
+    },
+    trackingUrl: "",
+    items: [
+      {
+        productCode: "00000041",
+        productName: "웨이브 스푼&포크 듀오 세트",
+        sku: "B00000041",
+        quantity: 1,
+        thumbnailUrl: "",
+        upcCode: "8809123456001",
+        gradeSummaries: {},
+      },
+    ],
+    claimItems: [
+      {
+        id: "CI-RTN-026",
+        orderItemId: "OI-001",
+        sku: "B00000041",
+        productCode: "00000041",
+        productName: "웨이브 스푼&포크 듀오 세트",
+        thumbnailUrl: "",
+        quantity: 1,
+        cancelQuantity: 0,
+        components: [],
+        products: [],
+      },
+    ],
+  },
+  {
+    returnId: "RTN-027",
+    returnNo: "RTN-NO-20250201-027",
+    claimId: "CLM-RTN-027",
+    orderId: "ORD-20250201-027",
+    originOrderNo: "NF-2025020127",
+    status: { name: "REFUNDED", description: "Refunded" },
+    claimFault: "CUSTOMER",
+    claimReason: "Changed my mind",
+    returnMethod: "Return with Pickup",
+    claimRequesterType: "CUSTOMER",
+    claimCreatedBy: "cs.manager@example.com",
+    createdAt: twoDaysAgo,
+    updatedAt: now,
+    // 반품/교환 배송비 및 납부 경로
+    shippingFee: {
+      amount: 5000,
+      currency: "KRW",
+      paymentRoute: "DEDUCT_FROM_REFUND",
+      paymentStatus: "PAID",
+    },
+    // 반품 상품 환불 정보
+    refund: {
+      productAmount: 620000,
+      currency: "KRW",
+      method: "NAVER_PAY",
+      transactionNo: "01a0320c-c5a5-16b4-57d6-80a3ed24f927",
+      refundedAt: now,
+      status: "REFUNDED",
+    },
+    recipient: {
+      fullName: "Seoyeon Choi",
+      firstName: "Seoyeon",
+      lastName: "Choi",
+      phone: "10-5555-0127",
+      phoneCountryNo: "+82",
+      address: {
+        line1: "17, Seongsui-ro 7-gil",
+        line2: "3F",
+        city: "Seongdong-gu",
+        state: "Seoul",
+        postalCode: "04780",
+        countryType: "KR",
+      },
+    },
+    delivery: {
+      carrierCode: "CJ",
+      trackingNo: "600123456027",
+      deliveryType: "RETURN",
+    },
+    trackingUrl: "",
+    items: [
+      {
+        productCode: "00000041",
+        productName: "웨이브 스푼&포크 듀오 세트",
+        sku: "B00000041",
+        quantity: 1,
+        thumbnailUrl: "",
+        upcCode: "8809123456001",
+        gradeSummaries: {},
+      },
+    ],
+    claimItems: [
+      {
+        id: "CI-RTN-027",
+        orderItemId: "OI-001",
+        sku: "B00000041",
+        productCode: "00000041",
+        productName: "웨이브 스푼&포크 듀오 세트",
+        thumbnailUrl: "",
+        quantity: 1,
+        cancelQuantity: 0,
+        components: [],
+        products: [],
       },
     ],
   },
@@ -4268,6 +5320,238 @@ const mockReshipmentDetail = [
   },
 ];
 
+// --- IE 교환 · 재출고 시리얼 확인용 (ORD-20250201-028) ---
+const IE_02 = {
+  productCode: "11009002",
+  productName: "GM X GOOGLE SMART GLASSES 02",
+  sku: "S11009002",
+};
+const IE_EXCHANGE_ITEM = (
+  serialNumbers: string[],
+  product: { productCode: string; productName: string; sku: string } = {
+    productCode: "11009001",
+    productName: "GM X GOOGLE SMART GLASSES 01",
+    sku: "S11009001",
+  },
+) => ({
+  ...product,
+  category: "INTELLIGENT EYEWEAR",
+  quantity: 1,
+  thumbnailUrl: "",
+  upcCode: "8809123459001",
+  gradeSummaries: {},
+  serialNumbers,
+});
+const IE_US_RECIPIENT = {
+  fullName: "Olivia Bennett",
+  firstName: "Olivia",
+  lastName: "Bennett",
+  phone: "555-0123",
+  phoneCountryNo: "+1",
+  address: {
+    line1: "123 Main Street",
+    line2: "Apt 4B",
+    city: "New York",
+    state: "NY",
+    postalCode: "10001",
+    countryType: "US",
+  },
+};
+const makeIeExchange = (
+  seq: number,
+  status: { name: string; description: string },
+  pickupSerial: string,
+  shipments: unknown[],
+  product?: { productCode: string; productName: string; sku: string },
+  orderItemId = "OI-028-4",
+) =>
+  ({
+    ...mockExchangeDetail[0],
+    exchangeId: `EXC-028-${seq}`,
+    exchangeNo: `EXC-NO-20250201-028-${seq}`,
+    claimId: `CLM-EXC-028-${seq}`,
+    orderId: "ORD-20250201-028",
+    originOrderNo: "GM-2025020128",
+    wmsNo: `WMS-EXC-028-${seq}`,
+    status,
+    claimFault: "OPERATION",
+    claimReason: "Defective - device not powering on",
+    claimRequesterType: "OMS_ADMIN",
+    claimCreatedBy: "cs.agent@example.com",
+    pickupRecipient: IE_US_RECIPIENT,
+    shipmentRecipient: IE_US_RECIPIENT,
+    items: [IE_EXCHANGE_ITEM([pickupSerial], product)],
+    claimItems: [
+      {
+        id: `CI-EXC-028-${seq}`,
+        orderItemId,
+        sku: product?.sku ?? "S11009001",
+        productCode: product?.productCode ?? "11009001",
+        productName: product?.productName ?? "GM X GOOGLE SMART GLASSES 01",
+        thumbnailUrl: "",
+        quantity: 1,
+        cancelQuantity: 0,
+        components: [],
+        products: [],
+      },
+    ],
+    shipments,
+  }) as unknown as (typeof mockExchangeDetail)[number];
+
+mockExchangeDetail.push(
+  makeIeExchange(
+    1,
+    { name: "EXCHANGED", description: "Exchanged" },
+    "GIE1A2K0910283",
+    [
+      {
+        shipmentId: "ESHIP-028-1",
+        shipmentNo: "ESHIP-NO-20250201-028-1",
+        wmsNo: "WMS-ESHIP-028-1",
+        status: { name: "SHIPPED", description: "Shipped" },
+        event: { name: "SHIPPED", description: "Shipped" },
+        shippedAt: now,
+        updatedAt: now,
+        delivery: {
+          carrierCode: "UPS",
+          trackingNo: "1Z999AA10123450283",
+          deliveryType: "STANDARD",
+        },
+        deliveries: [
+          {
+            trackingNo: "1Z999AA10123450283",
+            trackingUrl:
+              "https://www.ups.com/track?tracknum=1Z999AA10123450283",
+          },
+        ],
+        // 교환 출고(새 unit) 시리얼
+        items: [IE_EXCHANGE_ITEM(["GIE1A2K0960281"])],
+      },
+    ],
+  ),
+  makeIeExchange(
+    2,
+    { name: "RECEIVED", description: "Received" },
+    "GIE1B7M0920114",
+    [],
+    IE_02,
+    "OI-028-2",
+  ),
+);
+
+// Exchange List 에서도 진입 가능하도록 목록 row 추가
+mockExchangeList.data.push(
+  ...[
+    { seq: 1, status: { name: "EXCHANGED", description: "Exchanged" } },
+    { seq: 2, status: { name: "RECEIVED", description: "Received" } },
+  ].map(
+    ({ seq, status }) =>
+      ({
+        ...mockExchangeList.data[0],
+        brand: { name: "GENTLE_MONSTER", description: "Gentle Monster" },
+        channelType: { name: "GM_Official_US", description: "GM_Official_US" },
+        corporation: "US",
+        claimId: `CLM-EXC-028-${seq}`,
+        orderId: "ORD-20250201-028",
+        exchangeId: `EXC-028-${seq}`,
+        exchangeNo: `EXC-NO-20250201-028-${seq}`,
+        exchangeShipmentNos: seq === 1 ? ["ESHIP-NO-20250201-028-1"] : [],
+        originOrderNo: "GM-2025020128",
+        purchaseNo: "PUR-028",
+        createdAt: yesterday,
+        ordererEmail: "olivia.bennett@example.com",
+        ordererName: "Olivia Bennett",
+        ordererPhone: "+1-555-0123",
+        recipientName: "Olivia Bennett",
+        recipientPhone: "+1-555-0123",
+        pickupTrackingNo: `79464479028${seq}`,
+        status,
+      }) as (typeof mockExchangeList.data)[number],
+  ),
+);
+
+const makeIeReshipment = (
+  seq: number,
+  status: { name: string; description: string },
+  serialNumbers: string[] | undefined,
+  trackingNo?: string,
+) =>
+  ({
+    ...mockReshipmentDetail[0],
+    reshipmentId: `RS-028-${seq}`,
+    reshipmentNo: `RS-20250201-028-${seq}`,
+    claimId: `CLM-RS-028-${seq}`,
+    orderId: "ORD-20250201-028",
+    originOrderNo: "GM-2025020128",
+    status,
+    event: status,
+    claimFault: "OPERATION",
+    claimReason: "Missing item in package",
+    claimCreatedBy: "cs.agent@example.com",
+    updatedAt: now,
+    shippedAt: trackingNo ? now : undefined,
+    wmsNo: `WMS-RS-028-${seq}`,
+    recipient: IE_US_RECIPIENT,
+    delivery: {
+      carrierCode: trackingNo ? "UPS" : undefined,
+      trackingNo,
+      deliveryType: trackingNo ? "STANDARD" : undefined,
+    },
+    deliveries: trackingNo
+      ? [
+          {
+            trackingNo,
+            trackingUrl: `https://www.ups.com/track?tracknum=${trackingNo}`,
+          },
+        ]
+      : [],
+    items: [
+      {
+        sku: "S11009001",
+        productCode: "11009001",
+        productName: "GM X GOOGLE SMART GLASSES 01",
+        category: "INTELLIGENT EYEWEAR",
+        quantity: 1,
+        skuType: "PRODUCT",
+        thumbnailUrl: "",
+        serialNumbers,
+      },
+    ],
+    claimItems: [
+      {
+        id: `CI-RS-028-${seq}`,
+        sku: "S11009001",
+        productCode: "11009001",
+        productName: "GM X GOOGLE SMART GLASSES 01",
+        quantity: 1,
+        cancelQuantity: 0,
+        thumbnailUrl: "",
+      },
+    ],
+  }) as unknown as (typeof mockReshipmentDetail)[number];
+
+mockReshipmentDetail.push(
+  makeIeReshipment(
+    1,
+    { name: "SHIPPED", description: "Shipped" },
+    ["GIE1A2K0970281"],
+    "1Z999AA10123450411",
+  ),
+  // 프로토타입 상태 변경용 예시 시리얼 (Shipped 전에는 화면에서 숨김)
+  makeIeReshipment(
+    2,
+    { name: "PICKING_REQUESTED", description: "Picking Requested" },
+    ["GIE1A2K0970282"],
+  ),
+);
+
+// 매장픽업 주문은 클레임(반품·교환·재출고) 없음 → 해당 탭은 빈 목록
+const STORE_PICKUP_ORDER_IDS = [
+  "ORD-20250201-029",
+  "ORD-20250201-030",
+  "ORD-20250201-031",
+];
+
 // --- Default success response ---
 const successResponse = { result: true };
 
@@ -4330,6 +5614,7 @@ export function getMockResponse(url: string, method: string = "GET"): unknown {
   // Return detail: /returns/orders/{orderId} or /returns/{returnId}
   if (path.match(/\/returns\/orders\/[^/]+$/)) {
     const orderId = path.split("/").pop()?.toUpperCase();
+    if (orderId && STORE_PICKUP_ORDER_IDS.includes(orderId)) return [];
     const filtered = mockReturnDetail.filter(
       (r: { orderId?: string }) => r.orderId?.toUpperCase() === orderId,
     );
@@ -4346,6 +5631,7 @@ export function getMockResponse(url: string, method: string = "GET"): unknown {
   // Exchange detail: /exchanges/orders/{orderId} or /exchanges/{exchangeId}
   if (path.match(/\/exchanges\/orders\/[^/]+$/)) {
     const orderId = path.split("/").pop()?.toUpperCase();
+    if (orderId && STORE_PICKUP_ORDER_IDS.includes(orderId)) return [];
     const filtered = mockExchangeDetail.filter(
       (e: { orderId?: string }) => e.orderId?.toUpperCase() === orderId,
     );
@@ -4362,9 +5648,11 @@ export function getMockResponse(url: string, method: string = "GET"): unknown {
   // Reshipment detail: /reshipments/orders/{orderId}
   if (path.match(/\/reshipments\/orders\/[^/]+$/)) {
     const orderId = path.split("/").pop()?.toUpperCase();
+    if (orderId && STORE_PICKUP_ORDER_IDS.includes(orderId)) return [];
     const filtered = mockReshipmentDetail.filter(
-      (r: { originOrderNo?: string }) =>
-        r.originOrderNo?.toUpperCase() === orderId,
+      (r: { originOrderNo?: string; orderId?: string }) =>
+        r.originOrderNo?.toUpperCase() === orderId ||
+        r.orderId?.toUpperCase() === orderId,
     );
     return filtered.length > 0 ? filtered : mockReshipmentDetail;
   }
@@ -4383,12 +5671,30 @@ export function getMockResponse(url: string, method: string = "GET"): unknown {
     // 프로모션(GWP) 적용 + Pending 주문 (Cancel Order 노출)
     if (orderId?.toLowerCase() === "ord-20250201-024")
       return mockPromotionPendingOrderDetail;
+    // 반품 배송비 추가결제 주문 (확정 / 확정 전)
+    if (orderId?.toLowerCase() === "ord-20250201-025")
+      return mockAdditionalShippingFeeRefundedOrderDetail;
+    if (orderId?.toLowerCase() === "ord-20250201-026")
+      return mockAdditionalShippingFeePendingOrderDetail;
+    // 반품 배송비 환불금 차감 주문 (확정)
+    if (orderId?.toLowerCase() === "ord-20250201-027")
+      return mockDeductShippingFeeRefundedOrderDetail;
     // 배송비를 계좌이체(DIRECT_DEPOSIT)로 환불한 주문
     if (orderId?.toLowerCase() === "ord-20250201-018")
       return mockDirectDepositOrderDetail;
     // GM US INTELLIGENT EYEWEAR 포함 주문 (전용 반품 사유 노출)
     if (orderId?.toLowerCase() === "ord-20250201-023")
       return mockIntelligentEyewearOrderDetail;
+    // GM US INTELLIGENT EYEWEAR 시리얼 노출 (Shipped / Picking Requested 분할)
+    if (orderId?.toLowerCase() === "ord-20250201-028")
+      return mockIeSerialOrderDetail;
+    // GM KR IE Store Pickup (Completed / Pickup Requested / Prepared)
+    if (orderId?.toLowerCase() === "ord-20250201-029")
+      return mockIeStorePickupCompletedOrderDetail;
+    if (orderId?.toLowerCase() === "ord-20250201-030")
+      return mockIeStorePickupRequestedOrderDetail;
+    if (orderId?.toLowerCase() === "ord-20250201-031")
+      return mockIeStorePickupPreparedOrderDetail;
     const listRow = (mockOrderList.content ?? mockOrderList.data)?.find(
       (r: { orderId: string }) =>
         r.orderId.toLowerCase() === orderId?.toLowerCase(),

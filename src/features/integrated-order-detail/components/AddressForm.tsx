@@ -57,7 +57,7 @@ export default function AddressForm({
       {
         name: "recipientLastName",
         label: "Recipient Last Name",
-        required: true,
+        required: false,
       },
       {
         name: "phoneCountryNo",

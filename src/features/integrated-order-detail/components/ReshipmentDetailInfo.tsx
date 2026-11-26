@@ -6,6 +6,12 @@ import { useMemo, useState } from "react";
 import CopyTextButton from "@/features/integrated-order-detail/components/CopyTextButton";
 import ExchangeActionButton from "@/features/integrated-order-detail/components/ExchangeDetail/ExchangeActionButton";
 import {
+  SHIPMENT_SERIAL_HIDDEN_STATUSES,
+  SHIPMENT_SERIAL_VISIBLE_STATUSES,
+  SerialTable,
+  getClaimSerialRows,
+} from "@/features/integrated-order-detail/components/SerialInfo";
+import {
   transformReshipmentDetail,
   transformRowsReshipmentDetail,
 } from "@/features/integrated-order-detail/models/transforms";
@@ -53,6 +59,18 @@ export default function ReshipmentDetailInfo({ reshipmentData }: Props) {
     [reshipmentData],
   );
 
+  // INTELLIGENT EYEWEAR 시리얼 — 재출고는 새 unit 출고라 원주문과 다른 시리얼, 일반 출고와 동일 기준
+  // API(가정): items 에 `category`, `serialNumbers: string[]` 추가
+  const serialRows = useMemo(
+    () =>
+      getClaimSerialRows(
+        reshipmentData.items as unknown as Parameters<
+          typeof getClaimSerialRows
+        >[0],
+      ),
+    [reshipmentData.items],
+  );
+
   const buttonConditions = useMemo(() => {
     return {
       cancelShipment: reshipmentData.status.name === PICKING_REQUESTED,
@@ -96,9 +114,34 @@ export default function ReshipmentDetailInfo({ reshipmentData }: Props) {
             </ThemeProvider>
           </div>
 
+          {/* INTELLIGENT EYEWEAR 시리얼 (Shipped 이후 노출) */}
+          {!SHIPMENT_SERIAL_HIDDEN_STATUSES.includes(
+            reshipmentData.status.name,
+          ) && (
+            <SerialTable
+              rows={serialRows}
+              isVisible={SHIPMENT_SERIAL_VISIBLE_STATUSES.includes(
+                reshipmentData.status.name,
+              )}
+              className="border-t border-solid border-[#E0E0E0] px-[24px] py-[20px]"
+            />
+          )}
+
+          {/* Registered By / Reshipment reason */}
+          <DetailGrid className="border-t border-solid border-[#E0E0E0]">
+            <div>
+              <h3>Registered By</h3>
+              <Cell>{detail.registeredBy}</Cell>
+            </div>
+            <div>
+              <h3>Reshipment reason</h3>
+              <Cell>{detail.reshipmentReason}</Cell>
+            </div>
+          </DetailGrid>
+
           {/* Shipping Status */}
           <DetailGridSingle>
-            <div className="border-t border-solid border-[#E0E0E0]">
+            <div>
               <h3>Shipping Status</h3>
               <Cell>
                 <Chip

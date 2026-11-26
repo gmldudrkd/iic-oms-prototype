@@ -8,6 +8,16 @@ import { useCallback, useMemo, useState } from "react";
 
 import EditRecipientInfo from "@/features/integrated-order-detail/components/EditRecipientInfo";
 import RefundGradingContent from "@/features/integrated-order-detail/components/RefundGradingContent";
+import ReturnShippingFeeInfo, {
+  ClaimRefund,
+  ClaimShippingFee,
+} from "@/features/integrated-order-detail/components/ReturnShippingFeeInfo";
+import {
+  RETURN_SERIAL_HIDDEN_STATUSES,
+  RETURN_SERIAL_VISIBLE_STATUSES,
+  SerialTable,
+  getReturnSerialRows,
+} from "@/features/integrated-order-detail/components/SerialInfo";
 import usePatchReturnCancel from "@/features/integrated-order-detail/hooks/usePatchReturnCancel";
 import usePatchReturnRequestPickup from "@/features/integrated-order-detail/hooks/usePatchReturnRequestPickup";
 import {
@@ -109,6 +119,11 @@ export default function ReturnDetailInfo({ returnData, corporation }: Props) {
     [returnData],
   );
 
+  const serialRows = useMemo(
+    () => getReturnSerialRows(returnData.items),
+    [returnData.items],
+  );
+
   const buttonConditions = useMemo(() => {
     return {
       pickupRequest: returnData.status.name === "PENDING",
@@ -171,6 +186,19 @@ export default function ReturnDetailInfo({ returnData, corporation }: Props) {
                 rowSpanning={true}
               />
             </ThemeProvider>
+            {/* INTELLIGENT EYEWEAR 반품 제품 시리얼 (제품·수량별) */}
+            {!RETURN_SERIAL_HIDDEN_STATUSES.includes(
+              returnData.status.name,
+            ) && (
+              <SerialTable
+                rows={serialRows}
+                isVisible={RETURN_SERIAL_VISIBLE_STATUSES.includes(
+                  returnData.status.name,
+                )}
+                availableAfter="Refunded"
+                className="mt-[16px]"
+              />
+            )}
             <div className="mt-[16px]">
               <Title
                 text="Product Inspection Result"
@@ -192,6 +220,17 @@ export default function ReturnDetailInfo({ returnData, corporation }: Props) {
                 />
               </ThemeProvider>
             </div>
+            {/* 반품 환불 정보 (상품 환불액 · 배송비 · 최종 환불액) */}
+            <ReturnShippingFeeInfo
+              refund={
+                (returnData as unknown as { refund?: ClaimRefund }).refund
+              }
+              shippingFee={
+                (returnData as unknown as { shippingFee?: ClaimShippingFee })
+                  .shippingFee
+              }
+              timezone={timezone}
+            />
           </div>
 
           {/* dataTable */}

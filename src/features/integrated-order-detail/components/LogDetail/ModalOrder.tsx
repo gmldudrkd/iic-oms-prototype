@@ -128,7 +128,8 @@ export default function ModalOrder() {
       chipColor: "primary",
       description: "Partially requested for shipment",
       editRecipient: {
-        available: false,
+        available: true,
+        note: "(KR only)",
       },
       entireCancel: {
         available: false,
@@ -158,7 +159,8 @@ export default function ModalOrder() {
       chipColor: "primary",
       description: "Fully shipped out",
       editRecipient: {
-        available: false,
+        available: true,
+        note: "(KR only)",
       },
       entireCancel: {
         available: false,

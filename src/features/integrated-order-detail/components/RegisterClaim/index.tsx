@@ -28,6 +28,7 @@ import { MODAL_CONFIGS } from "@/features/integrated-order-detail/modules/consta
 import { TAddressForm } from "@/features/integrated-order-detail/modules/types";
 import { isIntelligentEyewearReturnOrder } from "@/features/integrated-order-detail/modules/utils";
 
+import AlertDialog from "@/shared/components/dialog/AlertDialog";
 import ModalBump from "@/shared/components/modal/ModalBump";
 import ModalOrder from "@/shared/components/ModalOrder";
 import {
@@ -62,6 +63,10 @@ export default function RegisterClaim({ open, setOpen }: Props) {
 
   // INT 채널(GM_Official_INT)은 픽업 요청 불가
   const isIntChannel = data?.channelType?.name === "GM_Official_INT";
+
+  // AU 채널(GM_Official_AU)은 운영 요청에 따라 Exchange/Reshipment 클레임 제한
+  const isAuChannel = data?.channelType?.name === "GM_Official_AU";
+  const [restrictedAlertOpen, setRestrictedAlertOpen] = useState(false);
 
   // 폼 & 클레임 타입 로직
   const {
@@ -111,6 +116,9 @@ export default function RegisterClaim({ open, setOpen }: Props) {
     shipmentRecipient: defaultAddressValues,
   });
 
+  // Delivery information(배송지) 폼 유효성 (필수 항목 미입력 시 Confirm 비활성화)
+  const [isShipmentValid, setIsShipmentValid] = useState(false);
+
   const handlePickupValidChange = useCallback(
     (_isValid: boolean, values: TAddressForm) => {
       setRecipientInfo((prev) => ({ ...prev, pickupRecipient: values }));
@@ -119,10 +127,23 @@ export default function RegisterClaim({ open, setOpen }: Props) {
   );
 
   const handleShipmentValidChange = useCallback(
-    (_isValid: boolean, values: TAddressForm) => {
+    (isValid: boolean, values: TAddressForm) => {
+      setIsShipmentValid(isValid);
       setRecipientInfo((prev) => ({ ...prev, shipmentRecipient: values }));
     },
     [],
+  );
+
+  // AU 채널에서 Exchange/Reshipment 선택 시 제한 팝업 노출 (선택 차단)
+  const handleSetClaimType = useCallback(
+    (value: OrderEstimateRefundFeeRequestClaimTypeEnum) => {
+      if (isAuChannel && (value === EXCHANGE || value === RESHIPMENT)) {
+        setRestrictedAlertOpen(true);
+        return;
+      }
+      setClaimType(value);
+    },
+    [isAuChannel, setClaimType],
   );
 
   // 모달 닫기 핸들러
@@ -221,8 +242,12 @@ export default function RegisterClaim({ open, setOpen }: Props) {
   }, [claimReason, selectedRows, fault, claimType]);
 
   // 제품이 하나라도 선택되면 Confirm 활성화
+  // Delivery information(배송지)이 필요한 클레임 타입은 필수 항목이 모두 입력되어야 활성화
   const isConfirmDisabled =
-    selectedRows.length === 0 || isPending || isPostClaimProcessing;
+    selectedRows.length === 0 ||
+    isPending ||
+    isPostClaimProcessing ||
+    (showShipmentAddressForm && !isShipmentValid);
 
   return (
     <FormProvider {...methods}>
@@ -243,7 +268,10 @@ export default function RegisterClaim({ open, setOpen }: Props) {
         buttonDisable={isConfirmDisabled}
         content={
           <div className="flex flex-col gap-[12px]">
-            <ClaimType claimType={claimType} setClaimType={setClaimType} />
+            <ClaimType
+              claimType={claimType}
+              setClaimType={handleSetClaimType}
+            />
             {showPickupOption && (
               <PickupOption
                 pickupOption={pickupOption}
@@ -289,6 +317,27 @@ export default function RegisterClaim({ open, setOpen }: Props) {
 
             {claimType !== EXCHANGE && claimType !== RESHIPMENT && (
               <Summary summaryRequestData={summaryRequestData} />
+            )}
+
+            {/* AU 채널 Exchange/Reshipment 제한 안내 팝업 */}
+            {restrictedAlertOpen && (
+              <AlertDialog
+                isButton={false}
+                open={restrictedAlertOpen}
+                setOpen={setRestrictedAlertOpen}
+                maxWidth="xs"
+                dialogContent={
+                  <span className="whitespace-pre-line">
+                    {
+                      "This feature is not available for this channel per operational request.\nRestricted channel: GM_Official_AU"
+                    }
+                  </span>
+                }
+                dialogConfirmLabel="OK"
+                dialogContentProps={{ sx: { color: "black" } }}
+                postButtonProps={{ color: "primary" }}
+                handlePost={() => setRestrictedAlertOpen(false)}
+              />
             )}
 
             {openModalType && (

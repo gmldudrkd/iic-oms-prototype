@@ -140,6 +140,16 @@ export default function OrderDetailInfo() {
           <h3>Order Type</h3>
           <Cell>
             <Chip label={orderDetail.orderType} color="default" />
+            {/* 주문 Tags (Promotion / Pre-Order 등) — 프로모션 접수 주문은 Promotion 태그로 식별 */}
+            {orderDetail.tags.map((tag) => (
+              <Chip
+                key={tag}
+                label={tag}
+                variant="outlined"
+                color="default"
+                className="ml-[8px]"
+              />
+            ))}
           </Cell>
         </div>
       </DetailGrid>

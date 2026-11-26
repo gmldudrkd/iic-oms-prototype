@@ -14,14 +14,20 @@ import {
 import { Cell } from "@/shared/components/table/tableStyle";
 import {
   OrderDetailResponse,
+  OrderDetailResponseCorporationEnum,
   OrderSearchRequestOrderStatusesEnum,
 } from "@/shared/generated/oms/types/Order";
 import { queryKeys } from "@/shared/queryKeys";
 import { useTimezoneStore } from "@/shared/stores/useTimezoneStore";
 import { formatAddress } from "@/shared/utils/stringUtils";
 
-const { PENDING, COLLECTED, PARTLY_CONFIRMED } =
-  OrderSearchRequestOrderStatusesEnum;
+const {
+  PENDING,
+  COLLECTED,
+  PARTLY_CONFIRMED,
+  PARTIAL_SHIPMENT_REQUESTED,
+  SHIPMENT_REQUESTED,
+} = OrderSearchRequestOrderStatusesEnum;
 
 export default function RecipientInfo() {
   const { orderId } = useParams<{ orderId: string }>();
@@ -30,6 +36,16 @@ export default function RecipientInfo() {
     queryKeys.orderDetail(orderId),
   );
   const isGiftType = data?.orderType.name === "GIFT";
+  // 매장픽업 주문은 Delivery Address 대신 픽업 매장 노출 (iic-oms-frontend 와 동일)
+  const receiveMethod = data?.receiveMethod as unknown as
+    | string
+    | { name?: string }
+    | undefined;
+  const isStorePickup =
+    (typeof receiveMethod === "string"
+      ? receiveMethod.toUpperCase().replace(" ", "_")
+      : receiveMethod?.name) === "STORE_PICKUP";
+  const storeName = data?.storePickups?.[0]?.pickupStore?.storeName ?? "-";
 
   const { timezone } = useTimezoneStore();
   const transformedData = useMemo(
@@ -49,8 +65,17 @@ export default function RecipientInfo() {
   const buttonConditions = useMemo(() => {
     const status = data?.status.name;
 
+    // KR 법인(전 브랜드)은 KR Maersk가 피킹 전 주소 수정 API를 제공하므로
+    // Shipment Requested 상태까지 수정 허용 (CJ 송장 출력 오류 등 주소지 이슈 대응)
+    const isKrShipmentRequested =
+      data?.corporation === OrderDetailResponseCorporationEnum.KR &&
+      (status === PARTIAL_SHIPMENT_REQUESTED || status === SHIPMENT_REQUESTED);
+
     const isEditableStatus =
-      status === PENDING || status === COLLECTED || status === PARTLY_CONFIRMED;
+      status === PENDING ||
+      status === COLLECTED ||
+      status === PARTLY_CONFIRMED ||
+      isKrShipmentRequested;
 
     if (!isEditableStatus) {
       return { isEditRecipientInfo: false };
@@ -64,9 +89,9 @@ export default function RecipientInfo() {
       };
     }
 
-    // Collected / PartlyConfirmed은 무조건 OK
+    // Collected / PartlyConfirmed / (KR) Shipment Requested는 무조건 OK
     return { isEditRecipientInfo: true };
-  }, [data?.status.name, isGiftType, deliveryAddress]);
+  }, [data?.status.name, data?.corporation, isGiftType, deliveryAddress]);
 
   return (
     <OrderInfoWrapper title="Recipient Info">
@@ -86,17 +111,25 @@ export default function RecipientInfo() {
         </div>
       </DetailGrid>
       <DetailGridSingle>
-        <div>
-          <h3>Delivery Address</h3>
-          <Cell>
-            {deliveryAddress}
-            {data &&
-              buttonConditions.isEditRecipientInfo &&
-              data.status.name.toUpperCase() !== "COLLECTED" && (
-                <EditRecipientInfo />
-              )}
-          </Cell>
-        </div>
+        {isStorePickup && (
+          <div>
+            <h3>Store</h3>
+            <Cell>{storeName}</Cell>
+          </div>
+        )}
+        {!isStorePickup && (
+          <div>
+            <h3>Delivery Address</h3>
+            <Cell>
+              {deliveryAddress}
+              {data &&
+                buttonConditions.isEditRecipientInfo &&
+                data.status.name.toUpperCase() !== "COLLECTED" && (
+                  <EditRecipientInfo />
+                )}
+            </Cell>
+          </div>
+        )}
       </DetailGridSingle>
     </OrderInfoWrapper>
   );

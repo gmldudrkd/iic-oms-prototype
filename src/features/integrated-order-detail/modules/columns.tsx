@@ -453,6 +453,51 @@ export const LIST_COLUMNS_SHIPMENT: GridColDef[] = [
 ];
 
 // Request Partial Shipment columns
+// Store Pickup Info columns (iic-oms-frontend 와 동일)
+export const LIST_COLUMNS_STORE_PICKUP: GridColDef[] = [
+  { field: "no", headerName: "No.", width: 25 },
+  {
+    field: "image",
+    headerName: "Image",
+    width: 70,
+    renderCell: (params: GridRenderCellParams) =>
+      renderCellImage({ value: params.value as string }),
+  },
+  {
+    field: "skuCode",
+    headerName: "SKU Code",
+    flex: 1,
+    minWidth: 150,
+    renderCell: (params: GridRenderCellParams) =>
+      renderCellSpanningNullCheck(params, "skuCode"),
+  },
+  {
+    field: "productName",
+    headerName: "Product Name",
+    flex: 2,
+    minWidth: 150,
+    renderCell: (params: GridRenderCellParams) =>
+      renderCellSpanningNullCheck(params, "productName"),
+  },
+  {
+    field: "sapCode",
+    headerName: "SAP Code",
+    flex: 1,
+    minWidth: 120,
+    renderCell: (params: GridRenderCellParams) =>
+      renderCellSpanningNullCheck(params, "sapCode"),
+  },
+  {
+    field: "sapName",
+    headerName: "SAP Name",
+    flex: 1,
+    minWidth: 150,
+    renderCell: (params: GridRenderCellParams) =>
+      renderCellSpanningNullCheck(params, "sapName"),
+  },
+  { field: "quantity", headerName: "Qty", flex: 1, minWidth: 50 },
+];
+
 export const LIST_COLUMNS_REQUEST_PARTIAL_SHIPMENT: GridColDef[] = [
   {
     field: "no",

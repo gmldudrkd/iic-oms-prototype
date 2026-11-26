@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import {
   Box,
   Table,
@@ -12,6 +11,7 @@ import {
   Typography,
   Chip,
 } from "@mui/material";
+import React from "react";
 
 /* ─── 공통 스타일 ─── */
 
@@ -35,13 +35,7 @@ const cellSx = {
 
 /* ─── 공통 컴포넌트 ─── */
 
-const StatusChip = ({
-  label,
-  color,
-}: {
-  label: string;
-  color: string;
-}) => (
+const StatusChip = ({ label, color }: { label: string; color: string }) => (
   <Chip
     label={label}
     size="small"
@@ -88,19 +82,17 @@ const Check = ({ note }: { note?: string }) => (
 
 const XMark = ({ red }: { red?: boolean }) => (
   <Typography
-    sx={{ fontSize: "14px", color: red ? "#E91E63" : "#bdbdbd", fontWeight: 500 }}
+    sx={{
+      fontSize: "14px",
+      color: red ? "#E91E63" : "#bdbdbd",
+      fontWeight: 500,
+    }}
   >
     X
   </Typography>
 );
 
-const SectionHeader = ({
-  title,
-  color,
-}: {
-  title: string;
-  color: string;
-}) => (
+const SectionHeader = ({ title, color }: { title: string; color: string }) => (
   <Box
     sx={{
       bgcolor: color,
@@ -133,6 +125,7 @@ function OrderStatusTable() {
     desc: string;
     descAction?: string;
     editRecipient: boolean;
+    editRecipientNote?: string;
     entireCancel: boolean;
     itemCancel: boolean;
     itemCancelNote?: string;
@@ -176,7 +169,8 @@ function OrderStatusTable() {
       status: "Partial Shipment Requested",
       chipColor: "#2196F3",
       desc: "Partially requested for shipment",
-      editRecipient: false,
+      editRecipient: true,
+      editRecipientNote: "(KR only)",
       entireCancel: false,
       itemCancel: true,
       itemCancelNote: "(Only unshipped)",
@@ -189,7 +183,8 @@ function OrderStatusTable() {
       status: "Shipment Requested",
       chipColor: "#2196F3",
       desc: "Fully shipped out",
-      editRecipient: false,
+      editRecipient: true,
+      editRecipientNote: "(KR only)",
       entireCancel: false,
       itemCancel: false,
       qtyCancel: false,
@@ -280,7 +275,11 @@ function OrderStatusTable() {
                 )}
               </TableCell>
               <TableCell sx={cellSx}>
-                {row.editRecipient ? <Check /> : <XMark />}
+                {row.editRecipient ? (
+                  <Check note={row.editRecipientNote} />
+                ) : (
+                  <XMark />
+                )}
               </TableCell>
               <TableCell sx={cellSx} align="center">
                 {row.entireCancel ? <Check /> : <XMark />}
@@ -293,11 +292,7 @@ function OrderStatusTable() {
                 )}
               </TableCell>
               <TableCell sx={cellSx} align="center">
-                {row.qtyCancel ? (
-                  <Check note={row.qtyCancelNote} />
-                ) : (
-                  <XMark />
-                )}
+                {row.qtyCancel ? <Check note={row.qtyCancelNote} /> : <XMark />}
               </TableCell>
               <TableCell sx={cellSx}>
                 {row.claimable ? (
@@ -699,14 +694,56 @@ function ExchangeStatusTable() {
     cancelRed?: boolean;
     refundable: string;
   }[] = [
-    { status: "Pending", desc: "Exchange scheduled for pickup", cancel: true, refundable: "" },
-    { status: "Pickup Requested", desc: "Exchange pickup instruction sent", cancel: true, refundable: "" },
-    { status: "Pickup Ongoing", desc: "Exchange pickup in progress", cancel: true, refundable: "" },
-    { status: "Received", desc: "Exchange received (pending grading)", cancel: true, refundable: "" },
-    { status: "Inspected", desc: "Exchange grading completed.", cancel: false, cancelRed: true, refundable: "" },
-    { status: "Shipment Requested", desc: "Resend shipment requested", cancel: false, cancelRed: true, refundable: "" },
-    { status: "Exchanged", desc: "Resend shipment completed", cancel: false, refundable: "" },
-    { status: "Canceled", desc: "Exchange canceled", cancel: false, refundable: "" },
+    {
+      status: "Pending",
+      desc: "Exchange scheduled for pickup",
+      cancel: true,
+      refundable: "",
+    },
+    {
+      status: "Pickup Requested",
+      desc: "Exchange pickup instruction sent",
+      cancel: true,
+      refundable: "",
+    },
+    {
+      status: "Pickup Ongoing",
+      desc: "Exchange pickup in progress",
+      cancel: true,
+      refundable: "",
+    },
+    {
+      status: "Received",
+      desc: "Exchange received (pending grading)",
+      cancel: true,
+      refundable: "",
+    },
+    {
+      status: "Inspected",
+      desc: "Exchange grading completed.",
+      cancel: false,
+      cancelRed: true,
+      refundable: "",
+    },
+    {
+      status: "Shipment Requested",
+      desc: "Resend shipment requested",
+      cancel: false,
+      cancelRed: true,
+      refundable: "",
+    },
+    {
+      status: "Exchanged",
+      desc: "Resend shipment completed",
+      cancel: false,
+      refundable: "",
+    },
+    {
+      status: "Canceled",
+      desc: "Exchange canceled",
+      cancel: false,
+      refundable: "",
+    },
   ];
 
   return (
@@ -760,7 +797,11 @@ function ExchangeShipmentStatusTable() {
     descAction?: string;
   }[] = [
     { status: "Picking Requested", desc: "Shipment instruction sent to WMS." },
-    { status: "Picking Rejected", desc: "Picking failed due to insufficient stock", descAction: "Request Shipment" },
+    {
+      status: "Picking Rejected",
+      desc: "Picking failed due to insufficient stock",
+      descAction: "Request Shipment",
+    },
     { status: "Picked", desc: "Picking assigned and completed" },
     { status: "Packed", desc: "Packing assigned and completed" },
     { status: "Shipped", desc: "Shipped out" },

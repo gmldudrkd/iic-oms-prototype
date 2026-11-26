@@ -6,6 +6,7 @@ import OrderedProductInfo from "@/features/integrated-order-detail/components/Or
 import PaymentInfo from "@/features/integrated-order-detail/components/PaymentInfo";
 import RecipientInfo from "@/features/integrated-order-detail/components/RecipientInfo";
 import ShipmentInfo from "@/features/integrated-order-detail/components/ShipmentInfo";
+import StorePickupInfo from "@/features/integrated-order-detail/components/StorePickupInfo";
 import { useGetOrderDetail } from "@/features/integrated-order-detail/hooks/useGetOrderDetail";
 
 import { useOrderNoStore } from "@/shared/stores/useOrderNoStore";
@@ -32,6 +33,7 @@ export default function InfoOrder() {
         <OrderedProductInfo />
         <PaymentInfo />
         {data.shipments.length > 0 && <ShipmentInfo />}
+        {(data.storePickups?.length ?? 0) > 0 && <StorePickupInfo />}
       </div>
     );
 

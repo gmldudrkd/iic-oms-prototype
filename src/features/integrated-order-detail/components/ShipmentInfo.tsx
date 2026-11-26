@@ -11,6 +11,7 @@ import EditShipmentAddress from "@/features/integrated-order-detail/components/E
 import OrderInfoWrapper from "@/features/integrated-order-detail/components/OrderInfoWrapper";
 import RegisterClaimLost from "@/features/integrated-order-detail/components/RegisterClaim/variants/RegisterClaimLost";
 import RequestShipment from "@/features/integrated-order-detail/components/RequestShipment";
+import SerialInfo from "@/features/integrated-order-detail/components/SerialInfo";
 import { transformRowsShipmentInfo } from "@/features/integrated-order-detail/models/transforms";
 import { transformRowsRequestShipment } from "@/features/integrated-order-detail/models/transforms";
 import { LIST_COLUMNS_SHIPMENT } from "@/features/integrated-order-detail/modules/columns";
@@ -67,8 +68,8 @@ function ShipmentInfoItem({
   const { timezone } = useTimezoneStore();
 
   const item = useMemo(
-    () => transformRowsShipmentInfo(shipment, timezone),
-    [shipment, timezone],
+    () => transformRowsShipmentInfo(shipment, timezone, data),
+    [shipment, timezone, data],
   );
 
   const NOT_STARTED = "Not started";
@@ -131,6 +132,9 @@ function ShipmentInfoItem({
               />
             </div>
           </ThemeProvider>
+
+          {/* INTELLIGENT EYEWEAR 제품 시리얼 (제품·수량별, Shipped 이후 노출) */}
+          <SerialInfo shipment={shipment} />
 
           <DetailGridSingle>
             <div className="border-t border-solid border-[#E0E0E0]">

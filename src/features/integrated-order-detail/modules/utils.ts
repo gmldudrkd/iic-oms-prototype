@@ -59,18 +59,20 @@ const PRODUCT_CATEGORIES = [
   "PACKAGE",
   "SUNGLASS",
   INTELLIGENT_EYEWEAR,
+  // 변색렌즈 (단독 SKU, Lens Only 주문 / Lens 태그)
+  "LENS",
 ] as const;
 type ProductCategory = (typeof PRODUCT_CATEGORIES)[number];
 
 /**
  * 제품 Category를 판별하는 함수
  * 1) GWP 로 접수된 제품(isGwp)은 항상 "GWP"
- * 2) 응답에 명시된 category가 PERFUME / PACKAGE / SUNGLASS / INTELLIGENT EYEWEAR 중 하나면 그 값을 사용
+ * 2) 응답에 명시된 category가 PERFUME / PACKAGE / SUNGLASS / INTELLIGENT EYEWEAR / LENS 중 하나면 그 값을 사용
  * 3) 그 외에는 가격으로 판별: 0원 제품은 PACKAGE(패키지 접수), 나머지는 SUNGLASS
  * @param price 제품 가격
  * @param isGwp GWP 증정품 여부
  * @param explicitCategory 응답에 명시된 category (있을 경우 우선 적용)
- * @returns "GWP" | "PERFUME" | "PACKAGE" | "SUNGLASS" | "INTELLIGENT EYEWEAR"
+ * @returns "GWP" | "PERFUME" | "PACKAGE" | "SUNGLASS" | "INTELLIGENT EYEWEAR" | "LENS"
  */
 export const getProductCategory = (
   price: number | string | null | undefined,

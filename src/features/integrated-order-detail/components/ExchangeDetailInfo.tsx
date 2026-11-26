@@ -10,6 +10,14 @@ import CopyTextButton from "@/features/integrated-order-detail/components/CopyTe
 import ExchangeActionButton from "@/features/integrated-order-detail/components/ExchangeDetail/ExchangeActionButton";
 import { MODAL_TEXT } from "@/features/integrated-order-detail/components/ExchangeDetail/modules/constants";
 import RefundGradingContent from "@/features/integrated-order-detail/components/RefundGradingContent";
+import {
+  EXCHANGE_SERIAL_HIDDEN_STATUSES,
+  EXCHANGE_SERIAL_VISIBLE_STATUSES,
+  SHIPMENT_SERIAL_HIDDEN_STATUSES,
+  SHIPMENT_SERIAL_VISIBLE_STATUSES,
+  SerialTable,
+  getClaimSerialRows,
+} from "@/features/integrated-order-detail/components/SerialInfo";
 import usePatchExchangeCancel from "@/features/integrated-order-detail/hooks/usePatchExchangeCancel";
 import usePatchExchangeRequestShipment from "@/features/integrated-order-detail/hooks/usePatchExchangeRequestShipment";
 import {
@@ -118,6 +126,26 @@ export default function ExchangeDetailInfo({
     [exchangeData],
   );
 
+  // INTELLIGENT EYEWEAR 시리얼 — ① 회수(기존 unit) / ② 교환 출고(새 unit, shipment 별)
+  // API(가정): items / shipments[].items 에 `category`, `serialNumbers: string[]` 추가
+  const pickupSerialRows = useMemo(
+    () => getClaimSerialRows(exchangeData.items),
+    [exchangeData.items],
+  );
+  const shipmentSerialRows = useMemo(
+    () =>
+      exchangeData.shipments.map((shipment) =>
+        getClaimSerialRows(
+          (
+            shipment as unknown as {
+              items?: Parameters<typeof getClaimSerialRows>[0];
+            }
+          ).items ?? [],
+        ),
+      ),
+    [exchangeData.shipments],
+  );
+
   const buttonConditions = useMemo(() => {
     return {
       cancelExchange:
@@ -172,6 +200,19 @@ export default function ExchangeDetailInfo({
                 rowSpanning={true}
               />
             </ThemeProvider>
+            {/* ① 회수 시리얼: Inspected 이후 노출 */}
+            {!EXCHANGE_SERIAL_HIDDEN_STATUSES.includes(
+              exchangeData.status.name,
+            ) && (
+              <SerialTable
+                rows={pickupSerialRows}
+                isVisible={EXCHANGE_SERIAL_VISIBLE_STATUSES.includes(
+                  exchangeData.status.name,
+                )}
+                availableAfter="Inspected"
+                className="mt-[16px]"
+              />
+            )}
             <div className="mt-[16px]">
               <Title
                 text="Product Inspection Result"
@@ -391,6 +432,19 @@ export default function ExchangeDetailInfo({
                 Shipment #{resend.shipmentNo}
                 <CopyTextButton text={resend.shipmentNo} />
               </h3>
+
+              {/* ② 교환 출고 시리얼: 일반 출고와 동일 (Shipped 이후 노출) */}
+              {!SHIPMENT_SERIAL_HIDDEN_STATUSES.includes(
+                exchangeData.shipments[index]?.status.name,
+              ) && (
+                <SerialTable
+                  rows={shipmentSerialRows[index] ?? []}
+                  isVisible={SHIPMENT_SERIAL_VISIBLE_STATUSES.includes(
+                    exchangeData.shipments[index]?.status.name,
+                  )}
+                  className="border-t border-solid border-[#E0E0E0] px-[16px] py-[16px]"
+                />
+              )}
 
               <DetailGridSingle className="border-t border-solid border-[#E0E0E0]">
                 <div>

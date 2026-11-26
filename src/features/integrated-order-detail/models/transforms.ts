@@ -345,6 +345,10 @@ export const transformRowsPaymentInfo = (
         | string
         | undefined) ?? null;
     const isGiftCardSerial = payment.method === "GIFTCARD" && !!giftCardSerial;
+    // 반품 배송비 추가결제 등 결제건 개별 비고
+    const paymentNote = (payment as unknown as Record<string, unknown>).note as
+      | string
+      | undefined;
     return {
       id: `${payment.transactionNo}-${index}`,
       no: index + 1,
@@ -353,6 +357,7 @@ export const transformRowsPaymentInfo = (
       method: payment.method,
       tid: isGiftCardSerial ? giftCardSerial : payment.transactionNo,
       tidClickable: isGiftCardSerial,
+      note: paymentNote ?? "-",
       tax: taxAmount,
       net: paidAmount - taxAmount,
       amount: paidAmount,
@@ -360,8 +365,34 @@ export const transformRowsPaymentInfo = (
     };
   });
 
+  // 반품/교환 배송비 추가결제건 — Type 은 Refund 로, 금액은 차감 부호 없이 양수로 노출
+  const shippingFeeCharges = (
+    ((data as unknown as Record<string, unknown>).shippingFeeCharges as
+      | {
+          currency?: string;
+          method: string;
+          amount: number;
+          chargedAt: string;
+          transactionNo: string;
+          note?: string;
+        }[]
+      | undefined) ?? []
+  ).map((charge, index) => ({
+    id: `${charge.transactionNo}-charge-${index}`,
+    no: data.payments.length + index + 1,
+    occurredAt: getLocalTime(charge.chargedAt, timezone),
+    type: "Refund",
+    method: charge.method,
+    tid: charge.transactionNo,
+    note: charge.note ?? "-",
+    tax: 0,
+    net: charge.amount,
+    amount: charge.amount,
+    currency,
+  }));
+
   // 이전 refundGroup들의 총 refundPayments 개수를 누적하기 위한 변수
-  let previousRefundCount = 0;
+  let previousRefundCount = shippingFeeCharges.length;
 
   const refundPayments = data.refundPayments.flatMap(
     (refundGroup, refundGroupIndex) => {
@@ -403,7 +434,7 @@ export const transformRowsPaymentInfo = (
     },
   );
 
-  return [...payments, ...refundPayments];
+  return [...payments, ...shippingFeeCharges, ...refundPayments];
 };
 
 /**
