@@ -13,6 +13,8 @@ export const CHANNEL_STOCK_SETTING_VALUE = "channel-stock-setting";
 export const CURRENT_SEARCH_KEY_TYPE_PRODUCT_CODES = "productCodes";
 export const CURRENT_SEARCH_KEY_TYPE_PRODUCT_NAME = "productName";
 export const CURRENT_SEARCH_KEY_TYPE_SKU_CODE = "skus";
+// OMS-4097: PIM modelPack2(품목군) 기준 검색 (정확일치, 엔터 구분 복수 입력)
+export const CURRENT_SEARCH_KEY_TYPE_MODEL_PACK2 = "modelPack2s";
 
 export const PRODUCT_TYPE_LIST: {
   label: string;
@@ -93,6 +95,10 @@ export const SEARCH_KEY_TYPE_LIST: {
   {
     label: "SAP Name",
     value: CURRENT_SEARCH_KEY_TYPE_PRODUCT_NAME,
+  },
+  {
+    label: "ModelPack2",
+    value: CURRENT_SEARCH_KEY_TYPE_MODEL_PACK2,
   },
 ];
 

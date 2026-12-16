@@ -1687,6 +1687,85 @@ const mockDistributionSetting = [
   },
 ];
 
+// --- Channel Stock Setting (Product Rate) Mock ---
+// OMS-4097: modelPack2(품목군) 검색 시연용. 응답 타입에는 modelPack2 가 없으므로 필터링에만 사용
+const mockChannelStockSetting = [
+  {
+    sku: "TB-PF-0001",
+    productCode: "11000001",
+    productName: "PERFUME 000 50ml",
+    modelPack2: "Perfume",
+    rateType: "PRODUCT",
+  },
+  {
+    sku: "TB-PF-0002",
+    productCode: "11000002",
+    productName: "PERFUME CHAMO 50ml",
+    modelPack2: "Perfume",
+    rateType: "PRODUCT",
+  },
+  {
+    sku: "TB-PF-0003",
+    productCode: "11000003",
+    productName: "PERFUME BERGA SAND 50ml",
+    modelPack2: "Perfume",
+    rateType: "CHANNEL_DEFAULT",
+  },
+  {
+    sku: "TB-LT-0001",
+    productCode: "12000001",
+    productName: "BODY LOTION 000 250ml",
+    modelPack2: "Lotion",
+    rateType: "PRODUCT",
+  },
+  {
+    sku: "TB-LT-0002",
+    productCode: "12000002",
+    productName: "BODY LOTION CHAMO 250ml",
+    modelPack2: "Lotion",
+    rateType: "CHANNEL_DEFAULT",
+  },
+  {
+    sku: "TB-HC-0001",
+    productCode: "13000001",
+    productName: "HAND CREAM 000 30ml",
+    modelPack2: "Hand Cream",
+    rateType: "PRODUCT",
+  },
+].map((item) => ({
+  ...item,
+  channelDistributeRates: [
+    {
+      channelType: {
+        name: "TAMBURINS_OFFICIAL_KR",
+        description: "TB Official KR",
+      },
+      distributedRate: 60,
+    },
+    {
+      channelType: { name: "TAMBURINS_NAVER_KR", description: "TB Naver KR" },
+      distributedRate: 40,
+    },
+  ],
+}));
+
+const filterChannelStockSetting = (url: string) => {
+  const params = new URLSearchParams(url.split("?")[1] ?? "");
+  const lower = (v: string) => v.trim().toLowerCase();
+  const productCodes = params.getAll("productCodes").map(lower);
+  const skus = params.getAll("skus").map(lower);
+  const modelPack2s = params.getAll("modelPack2s").map(lower);
+  const productName = lower(params.get("productName") ?? "");
+  return mockChannelStockSetting.filter((item) => {
+    if (productCodes.length)
+      return productCodes.includes(lower(item.productCode));
+    if (skus.length) return skus.includes(lower(item.sku));
+    if (modelPack2s.length) return modelPack2s.includes(lower(item.modelPack2));
+    if (productName) return lower(item.productName).includes(productName);
+    return true;
+  });
+};
+
 // --- User Permissions Mock ---
 const mockUserPermissions = {
   brands: [
@@ -5784,6 +5863,12 @@ export function getMockResponse(url: string, method: string = "GET"): unknown {
   if (path.includes("/exchanges")) {
     return mockExchangeList;
   }
+
+  // Stock Distribution Setting
+  // "/online-stock-settings", "/channel-stock-settings" 는 "/stock" 을 포함하지 않아 별도 분기
+  if (path.includes("/online-stock-settings")) return mockDistributionSetting;
+  if (path.includes("/channel-stock-settings"))
+    return filterChannelStockSetting(url);
 
   // Channel detail / list
   // 단, "/stocks/channel-stock-overview" 같은 stock 경로는 제외 (stock 분기에서 처리)

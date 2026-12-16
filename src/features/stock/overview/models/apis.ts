@@ -45,7 +45,12 @@ export const getStockOverview = async (
   };
 
   // 검색 키 타입 선택에 따라 단 하나의 필드만 전송
-  const searchableFields = ["productCodes", "productName", "skus"] as const;
+  const searchableFields = [
+    "productCodes",
+    "productName",
+    "skus",
+    "modelPack2s", // OMS-4097
+  ] as const;
   type SearchableField = (typeof searchableFields)[number];
   const isSearchableField = (value: unknown): value is SearchableField =>
     typeof value === "string" &&

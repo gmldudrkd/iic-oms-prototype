@@ -8,6 +8,7 @@ import {
   CURRENT_SEARCH_KEY_TYPE_PRODUCT_CODES,
   CURRENT_SEARCH_KEY_TYPE_SKU_CODE,
   CURRENT_SEARCH_KEY_TYPE_PRODUCT_NAME,
+  CURRENT_SEARCH_KEY_TYPE_MODEL_PACK2,
 } from "@/features/stock/overview/modules/constants";
 
 export default function SearchField() {
@@ -51,7 +52,8 @@ export default function SearchField() {
       render={({ field }) => {
         const isMultiLineField =
           currentSearchKeyType === CURRENT_SEARCH_KEY_TYPE_PRODUCT_CODES ||
-          currentSearchKeyType === CURRENT_SEARCH_KEY_TYPE_SKU_CODE;
+          currentSearchKeyType === CURRENT_SEARCH_KEY_TYPE_SKU_CODE ||
+          currentSearchKeyType === CURRENT_SEARCH_KEY_TYPE_MODEL_PACK2;
 
         // 콤마로 구분된 값을 엔터로 변환하는 함수
         const handleInputChange = (

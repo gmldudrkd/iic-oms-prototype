@@ -8,6 +8,7 @@ import {
   CURRENT_SEARCH_KEY_TYPE_PRODUCT_CODES,
   CURRENT_SEARCH_KEY_TYPE_PRODUCT_NAME,
   CURRENT_SEARCH_KEY_TYPE_SKU_CODE,
+  CURRENT_SEARCH_KEY_TYPE_MODEL_PACK2,
 } from "@/features/stock/overview/modules/constants";
 
 import {
@@ -28,6 +29,7 @@ export const CurrentSearchKeyTypeSchema = z.enum([
   CURRENT_SEARCH_KEY_TYPE_PRODUCT_CODES,
   CURRENT_SEARCH_KEY_TYPE_PRODUCT_NAME,
   CURRENT_SEARCH_KEY_TYPE_SKU_CODE,
+  CURRENT_SEARCH_KEY_TYPE_MODEL_PACK2,
 ]);
 
 export type CurrentSearchKeyType = z.infer<typeof CurrentSearchKeyTypeSchema>;
