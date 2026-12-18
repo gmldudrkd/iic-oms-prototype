@@ -1,5 +1,5 @@
 import { ThemeProvider } from "@mui/material";
-import { DataGridPro } from "@mui/x-data-grid-pro";
+import { DataGrid } from "@mui/x-data-grid";
 import { useEffect, useMemo, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 
@@ -47,7 +47,7 @@ export default function ProductRate() {
       <Title text="Product Rate" variant="bordered" />
       <SearchForm setParams={setParams} data={data} refetch={refetch} />
       <ThemeProvider theme={MUIDataGridOrderDetailTheme}>
-        <DataGridPro
+        <DataGrid
           rows={rows}
           columns={COLUMNS_PRODUCT}
           columnGroupingModel={GROUPING_PRODUCT}

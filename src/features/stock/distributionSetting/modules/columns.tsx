@@ -1,6 +1,8 @@
-import { GridColDef, GridRenderCellParams } from "@mui/x-data-grid-pro";
+import { GridColDef, GridRenderCellParams } from "@mui/x-data-grid";
 
 import { renderCellMultiLine } from "@/shared/utils/renderCell";
+
+type MultiLineParams = Parameters<typeof renderCellMultiLine>[0];
 
 export const COLUMNS_CHANNEL = [
   {
@@ -59,7 +61,9 @@ export const COLUMNS_PRODUCT: GridColDef[] = [
     headerName: "Channel Name",
     flex: 1,
     cellClassName: "!p-0",
-    renderCell: renderCellMultiLine,
+    // renderCellMultiLine 은 Pro 타입 기준이라 캐스팅 (런타임 동일)
+    renderCell: (params: GridRenderCellParams) =>
+      renderCellMultiLine(params as unknown as MultiLineParams),
   },
   {
     field: "distributionRate",
@@ -67,7 +71,9 @@ export const COLUMNS_PRODUCT: GridColDef[] = [
     flex: 1,
     cellClassName: "!p-0",
     renderCell: (params: GridRenderCellParams) =>
-      renderCellMultiLine(params, { subfix: "%" }),
+      renderCellMultiLine(params as unknown as MultiLineParams, {
+        subfix: "%",
+      }),
   },
 ];
 

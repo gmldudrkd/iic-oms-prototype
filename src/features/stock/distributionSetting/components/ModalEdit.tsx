@@ -6,17 +6,23 @@ import {
   InputAdornment,
   TextField,
   ThemeProvider,
+  Tooltip,
   Typography,
 } from "@mui/material";
-import { DataGridPro } from "@mui/x-data-grid-pro";
+import { DataGrid } from "@mui/x-data-grid";
 import { useEffect, useMemo, useState } from "react";
 import { Controller, FormProvider, useForm } from "react-hook-form";
 
 import SelectRenderer from "@/features/channel-detail/components/SelectRenderer";
+import useGetOnlineStockSettings from "@/features/stock/distributionSetting/hooks/useGetOnlineStockSettings";
 import usePatchChannelStockDistributionRates from "@/features/stock/distributionSetting/hooks/usePatchChannelStockDistributionRates";
 import { transformChannelStockSetting } from "@/features/stock/distributionSetting/models/transform";
 import { COLUMNS_PRODUCT_EDIT } from "@/features/stock/distributionSetting/modules/columns";
-import { RATE_TYPE } from "@/features/stock/distributionSetting/modules/constants";
+import {
+  isNonStockChannel,
+  NON_STOCK_CHANNEL_HELPER_TEXT,
+  RATE_TYPE,
+} from "@/features/stock/distributionSetting/modules/constants";
 import { DistributionSettingSchema } from "@/features/stock/distributionSetting/modules/schema";
 import { collectErrorMessages } from "@/features/stock/distributionSetting/modules/utils";
 
@@ -43,13 +49,32 @@ export default function ProductRatioEdit({ data, refetch }: Props) {
   const { brand, corporation } = useSingleBrandAndCorp();
   const { openSnackbar } = useSnackbarStore();
 
+  // 📍 법인 채널 목록 (Channel Default Rate 기준) — 값 설정 여부와 관계없이 모든 채널 노출
+  const { data: corpChannels } = useGetOnlineStockSettings();
+
   const ratesMap = useMemo(() => {
-    return data[0]?.channelDistributeRates?.map((rate) => ({
-      channelType: rate.channelType.name,
-      description: rate.channelType.description,
-      distributionRate: 0,
-    }));
-  }, [data]);
+    const channels =
+      corpChannels && corpChannels.length > 0
+        ? corpChannels.map((c) => c.channelType)
+        : (data[0]?.channelDistributeRates?.map((r) => r.channelType) ?? []);
+
+    // 단일 Product Rate 제품이면 기존 값 표시, 값이 없는 채널은 0% 기본값
+    const target =
+      data.length === 1 && data[0]?.rateType === "PRODUCT" ? data[0] : null;
+
+    return channels.map((channel) => {
+      const existing = target?.channelDistributeRates?.find(
+        (r) => r.channelType.name === channel.name,
+      );
+      return {
+        channelType: channel.name,
+        description: channel.description,
+        distributionRate: isNonStockChannel(channel.name)
+          ? 0
+          : (existing?.distributedRate ?? 0),
+      };
+    });
+  }, [corpChannels, data]);
 
   const defaultValues = useMemo(() => {
     return {
@@ -109,6 +134,7 @@ export default function ProductRatioEdit({ data, refetch }: Props) {
       );
       return;
     }
+    methods.reset(defaultValues);
     setOpen(true);
   };
 
@@ -158,7 +184,7 @@ export default function ProductRatioEdit({ data, refetch }: Props) {
                 </Typography>
               </Box>
               <ThemeProvider theme={MUIDataGridTheme}>
-                <DataGridPro
+                <DataGrid
                   rows={rows}
                   columns={COLUMNS_PRODUCT_EDIT}
                   disableColumnMenu
@@ -196,42 +222,66 @@ export default function ProductRatioEdit({ data, refetch }: Props) {
                       {distributionRates &&
                       Array.isArray(distributionRates) &&
                       distributionRates.length > 0
-                        ? distributionRates.map((rate, index) => (
-                            <div
-                              key={rate.channelType}
-                              className="flex items-center"
-                            >
-                              <span className="w-[200px]">
-                                {rate.description}
-                              </span>
-                              <Controller
-                                name={`distributionRates.${index}.distributionRate`}
-                                control={methods.control}
-                                render={({ field }) => (
-                                  <TextField
-                                    {...field}
-                                    size="small"
-                                    type="number"
-                                    value={field.value ?? ""}
-                                    onChange={(e) => {
-                                      const value = parseFloat(e.target.value);
-                                      field.onChange(isNaN(value) ? "" : value);
-                                    }}
-                                    slotProps={{
-                                      input: {
-                                        inputProps: { min: 0 },
-                                        endAdornment: (
-                                          <InputAdornment position="end">
-                                            %
-                                          </InputAdornment>
-                                        ),
-                                      },
-                                    }}
-                                  />
-                                )}
-                              />
-                            </div>
-                          ))
+                        ? distributionRates.map((rate, index) => {
+                            const isNonStock = isNonStockChannel(
+                              rate.channelType,
+                            );
+                            return (
+                              <div
+                                key={rate.channelType}
+                                className="flex items-center"
+                              >
+                                <span className="w-[200px]">
+                                  {isNonStock ? (
+                                    <Tooltip
+                                      title={NON_STOCK_CHANNEL_HELPER_TEXT}
+                                      placement="top"
+                                      arrow
+                                    >
+                                      <span className="cursor-default underline decoration-dotted">
+                                        {rate.description}
+                                      </span>
+                                    </Tooltip>
+                                  ) : (
+                                    rate.description
+                                  )}
+                                </span>
+                                <Controller
+                                  name={`distributionRates.${index}.distributionRate`}
+                                  control={methods.control}
+                                  render={({ field }) => (
+                                    <TextField
+                                      {...field}
+                                      size="small"
+                                      type="number"
+                                      disabled={isNonStock}
+                                      value={
+                                        isNonStock ? 0 : (field.value ?? "")
+                                      }
+                                      onChange={(e) => {
+                                        const value = parseFloat(
+                                          e.target.value,
+                                        );
+                                        field.onChange(
+                                          isNaN(value) ? "" : value,
+                                        );
+                                      }}
+                                      slotProps={{
+                                        input: {
+                                          inputProps: { min: 0 },
+                                          endAdornment: (
+                                            <InputAdornment position="end">
+                                              %
+                                            </InputAdornment>
+                                          ),
+                                        },
+                                      }}
+                                    />
+                                  )}
+                                />
+                              </div>
+                            );
+                          })
                         : null}
                     </FormControl>
                   </div>

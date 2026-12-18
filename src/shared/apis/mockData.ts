@@ -1665,24 +1665,25 @@ const mockStockDashboardKR = {
 // --- Distribution Setting Mock ---
 const mockDistributionSetting = [
   {
-    channelType: { name: "NUFLAAT_OFFICIAL", description: "Nuflaat Official" },
+    channelType: {
+      name: "TAMBURINS_OFFICIAL_KR",
+      description: "TB Official KR",
+    },
     distributionPriority: 1,
-    distributionRate: 50,
+    distributionRate: 60,
     id: 1,
   },
   {
-    channelType: {
-      name: "GENTLE_MONSTER_OFFICIAL_US",
-      description: "GM Official US",
-    },
+    channelType: { name: "TAMBURINS_NAVER_KR", description: "TB Naver KR" },
     distributionPriority: 2,
-    distributionRate: 30,
+    distributionRate: 40,
     id: 2,
   },
+  // 재고 미사용 채널 (신규 추가) — Product Rate 제품에는 비율값이 없음
   {
-    channelType: { name: "ATIISSU_OFFICIAL", description: "Atiissu Official" },
+    channelType: { name: "GM_Offline_KR", description: "GM_Offline_KR" },
     distributionPriority: 3,
-    distributionRate: 20,
+    distributionRate: 0,
     id: 3,
   },
 ];
