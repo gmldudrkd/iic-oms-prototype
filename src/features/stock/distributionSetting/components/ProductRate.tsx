@@ -5,6 +5,7 @@ import { FormProvider, useForm } from "react-hook-form";
 
 import SearchForm from "@/features/stock/distributionSetting/components/SearchForm";
 import useGetChannelStockSetting from "@/features/stock/distributionSetting/hooks/useGetChannelStockSetting";
+import useGetOnlineStockSettings from "@/features/stock/distributionSetting/hooks/useGetOnlineStockSettings";
 import { transformChannelStockSetting } from "@/features/stock/distributionSetting/models/transform";
 import { ProductRateSearchForm } from "@/features/stock/distributionSetting/models/types";
 import {
@@ -36,7 +37,16 @@ export default function ProductRate() {
 
   // 📍 Channel Stock Setting API
   const { data, refetch, isFetching } = useGetChannelStockSetting(params);
-  const rows = useMemo(() => transformChannelStockSetting(data), [data]);
+  // 📍 법인 채널 목록 (Channel Default Rate 기준) — 리스트에도 모든 채널 노출
+  const { data: corpChannels } = useGetOnlineStockSettings();
+  const rows = useMemo(
+    () =>
+      transformChannelStockSetting(
+        data,
+        corpChannels?.map((c) => c.channelType),
+      ),
+    [data, corpChannels],
+  );
 
   useEffect(() => {
     methods.reset();
