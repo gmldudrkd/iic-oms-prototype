@@ -14,6 +14,7 @@ export function generateStaticParams() {
     { orderId: "ord-20250201-026" },
     { orderId: "ord-20250201-027" },
     { orderId: "ord-20250201-028" },
+    { orderId: "ord-20250201-032" },
   ];
 }
 

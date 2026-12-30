@@ -209,7 +209,12 @@ export default function ReturnDetailInfo({ returnData, corporation }: Props) {
                   columns={
                     LIST_COLUMNS_PRODUCT_INSPECTION_RESULT as GridColDef[]
                   }
-                  rows={returnDetail.productInspectionResult}
+                  rows={returnDetail.productInspectionResult.map((row) => ({
+                    ...row,
+                    gradeVisible: RETURN_SERIAL_VISIBLE_STATUSES.includes(
+                      returnData.status.name,
+                    ),
+                  }))}
                   disableColumnMenu
                   disableRowSelectionOnClick
                   disableColumnFilter

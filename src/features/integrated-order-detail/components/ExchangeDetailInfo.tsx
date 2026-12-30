@@ -223,7 +223,12 @@ export default function ExchangeDetailInfo({
                   columns={
                     LIST_COLUMNS_PRODUCT_INSPECTION_RESULT as GridColDef[]
                   }
-                  rows={exchangeDetail.productInspectionResult}
+                  rows={exchangeDetail.productInspectionResult.map((row) => ({
+                    ...row,
+                    gradeVisible: EXCHANGE_SERIAL_VISIBLE_STATUSES.includes(
+                      exchangeData.status.name,
+                    ),
+                  }))}
                   disableColumnMenu
                   disableRowSelectionOnClick
                   disableColumnFilter

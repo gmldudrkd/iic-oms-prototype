@@ -695,6 +695,35 @@ const mockOrderList = {
       ],
       status: { name: "COMPLETED", description: "Completed" },
     },
+    // GM US INTELLIGENT EYEWEAR 그레이딩 표시 확인용 — 반품 3건 · 교환 3건
+    {
+      brand: { name: "GENTLE_MONSTER", description: "GM" },
+      channelType: {
+        name: "GM_Official_US",
+        description: "GM_Official_US",
+      },
+      corporation: "US",
+      orderId: "ORD-20250201-032",
+      orderType: { name: "NORMAL", description: "Normal" },
+      tags: "",
+      receiveMethod: "Delivery",
+      orderedAt: threeDaysAgo,
+      ordererEmail: "olivia.bennett@example.com",
+      ordererName: "Olivia Bennett",
+      ordererPhone: "+1-555-0123",
+      originOrderNo: "GM-2025020132",
+      purchaseNo: "PUR-032",
+      recipientName: "Olivia Bennett",
+      recipientPhone: "+1-555-0123",
+      shipments: [
+        {
+          shipmentId: "SHP-032-1",
+          shipmentNo: "SHIP-20250201-032-1",
+          status: { name: "DELIVERED", description: "Delivered" },
+        },
+      ],
+      status: { name: "COMPLETED", description: "Completed" },
+    },
     // GM KR INTELLIGENT EYEWEAR Store Pickup — Completed, 시리얼 노출
     {
       brand: { name: "GENTLE_MONSTER", description: "GM" },
@@ -5553,6 +5582,270 @@ mockExchangeList.data.push(
   ),
 );
 
+// --- IE 그레이딩 표시 확인용 (ORD-20250201-032) ---
+// 한 주문에 반품 3건 · 교환 3건 → Return info / Exchange info 에서 시나리오별 #RTN · #EXC 로 확인
+// - 1: IE 01 x1 + IE 02 x1 (SKU 2개 각 1개) → A 1 / B 1
+// - 2: IE 01 x3 (SKU 1개 3개) → D 2 + 미검수(NONE) 1
+// - 3: IE 01 x2 + IE 02 x1 (SKU 2개 총 3개) → IE 01 E 2 / IE 02 C 1
+// 반품은 Refunded, 교환은 Inspected 로 두어 기본 진입 시 그레이딩 노출 (시나리오 탭으로 상태 변경 가능)
+const IE_GRADE_01 = {
+  productCode: "11009001",
+  productName: "GM X GOOGLE SMART GLASSES 01",
+  sku: "S11009001",
+  upcCode: "8809123459001",
+  orderItemId: "OI-032-1",
+};
+const IE_GRADE_02 = {
+  productCode: "11009002",
+  productName: "GM X GOOGLE SMART GLASSES 02",
+  sku: "S11009002",
+  upcCode: "8809123459002",
+  orderItemId: "OI-032-2",
+};
+type IeGradeProduct = typeof IE_GRADE_01;
+type IeGradeLine = {
+  product: IeGradeProduct;
+  serials: string[];
+  grades: Record<string, number>;
+};
+// IE 01: GIE1A2K09321xx / IE 02: GIE1B7M09322xx
+const IE01_SN = (n: number) => `GIE1A2K09321${String(n).padStart(2, "0")}`;
+const IE02_SN = (n: number) => `GIE1B7M09322${String(n).padStart(2, "0")}`;
+
+const IE_GRADE_SCENARIOS: IeGradeLine[][] = [
+  [
+    { product: IE_GRADE_01, serials: [IE01_SN(1)], grades: { A: 1 } },
+    { product: IE_GRADE_02, serials: [IE02_SN(1)], grades: { B: 1 } },
+  ],
+  [
+    {
+      product: IE_GRADE_01,
+      serials: [IE01_SN(2), IE01_SN(3), IE01_SN(4)],
+      grades: { D: 2 },
+    },
+  ],
+  [
+    {
+      product: IE_GRADE_01,
+      serials: [IE01_SN(5), IE01_SN(6)],
+      grades: { E: 2 },
+    },
+    { product: IE_GRADE_02, serials: [IE02_SN(2)], grades: { C: 1 } },
+  ],
+];
+// 교환은 반품과 다른 unit (시리얼 07~ / 03~)
+const IE_GRADE_EXCHANGE_SCENARIOS: IeGradeLine[][] = [
+  [
+    { product: IE_GRADE_01, serials: [IE01_SN(7)], grades: { A: 1 } },
+    { product: IE_GRADE_02, serials: [IE02_SN(3)], grades: { B: 1 } },
+  ],
+  [
+    {
+      product: IE_GRADE_01,
+      serials: [IE01_SN(8), IE01_SN(9), IE01_SN(10)],
+      grades: { D: 2 },
+    },
+  ],
+  [
+    {
+      product: IE_GRADE_01,
+      serials: [IE01_SN(11), IE01_SN(12)],
+      grades: { E: 2 },
+    },
+    { product: IE_GRADE_02, serials: [IE02_SN(4)], grades: { C: 1 } },
+  ],
+];
+
+const toIeGradeItem = ({ product, serials, grades }: IeGradeLine) => ({
+  productCode: product.productCode,
+  productName: product.productName,
+  sku: product.sku,
+  category: "INTELLIGENT EYEWEAR",
+  serialNumbers: serials,
+  quantity: serials.length,
+  thumbnailUrl: "",
+  upcCode: product.upcCode,
+  gradeSummaries: grades,
+});
+const toIeGradeClaimItem = ({ product, serials }: IeGradeLine, id: string) => ({
+  id,
+  orderItemId: product.orderItemId,
+  sku: product.sku,
+  productCode: product.productCode,
+  productName: product.productName,
+  thumbnailUrl: "",
+  quantity: serials.length,
+  cancelQuantity: 0,
+  components: [],
+  products: [],
+});
+
+const mockIeGradingOrderItems = [
+  {
+    ...IE_SERIAL_ORDER_ITEMS[0],
+    orderItemId: "OI-032-1",
+    originItemId: "ORIG-032-1",
+    sequence: 1,
+    orderedQuantity: 12,
+    shipmentQuantity: 12,
+    shippedQuantity: 12,
+    allocateQuantity: 12,
+    subTotal: 7188,
+  },
+  {
+    ...IE_SERIAL_ORDER_ITEMS[1],
+    orderItemId: "OI-032-2",
+    originItemId: "ORIG-032-2",
+    sequence: 2,
+    orderedQuantity: 4,
+    shipmentQuantity: 4,
+    shippedQuantity: 4,
+    allocateQuantity: 4,
+    subTotal: 2596,
+  },
+];
+
+const mockIeGradingOrderDetail = {
+  ...mockIeSerialOrderDetail,
+  orderId: "ORD-20250201-032",
+  originOrderNo: "GM-2025020132",
+  purchaseNo: "PUR-032",
+  tags: "",
+  status: { name: "COMPLETED", description: "Completed" },
+  items: mockIeGradingOrderItems,
+  payments: [
+    { ...mockIntelligentEyewearOrderDetail.payments[0], paidAmount: 9784 },
+  ],
+  shipments: [
+    {
+      ...mockIntelligentEyewearOrderDetail.shipments[0],
+      id: "SHP-032-1",
+      shipmentNo: "SHIP-20250201-032-1",
+      wmsNo: "WMS-032-1",
+      status: { name: "DELIVERED", description: "Delivered" },
+      event: "DELIVERED",
+      items: [
+        toIeShipmentItem(
+          mockIeGradingOrderItems[0],
+          12,
+          Array.from({ length: 12 }, (_, i) => IE01_SN(i + 1)),
+        ),
+        toIeShipmentItem(
+          mockIeGradingOrderItems[1],
+          4,
+          Array.from({ length: 4 }, (_, i) => IE02_SN(i + 1)),
+        ),
+      ],
+    },
+  ],
+};
+
+mockReturnDetail.push(
+  ...IE_GRADE_SCENARIOS.map(
+    (lines, idx) =>
+      ({
+        ...mockReturnDetail[0],
+        returnId: `RTN-032-${idx + 1}`,
+        returnNo: `RTN-NO-20250201-032-${idx + 1}`,
+        claimId: `CLM-RTN-032-${idx + 1}`,
+        orderId: "ORD-20250201-032",
+        originOrderNo: "GM-2025020132",
+        status: { name: "REFUNDED", description: "Refunded" },
+        delivery: {
+          carrierCode: "UPS",
+          trackingNo: `1Z999AA1012345032${idx + 1}`,
+          deliveryType: "RETURN",
+        },
+        trackingUrl: `https://www.ups.com/track?tracknum=1Z999AA1012345032${idx + 1}`,
+        items: lines.map(toIeGradeItem),
+        claimItems: lines.map((line, i) =>
+          toIeGradeClaimItem(line, `CI-RTN-032-${idx + 1}-${i + 1}`),
+        ),
+      }) as (typeof mockReturnDetail)[number],
+  ),
+);
+
+mockReturnList.data.push(
+  ...IE_GRADE_SCENARIOS.map(
+    (_, idx) =>
+      ({
+        ...mockReturnList.data[0],
+        brand: { name: "GENTLE_MONSTER", description: "Gentle Monster" },
+        channelType: { name: "GM_Official_US", description: "GM_Official_US" },
+        corporation: "US",
+        claimId: `CLM-RTN-032-${idx + 1}`,
+        orderId: "ORD-20250201-032",
+        returnId: `RTN-032-${idx + 1}`,
+        returnNo: `RTN-NO-20250201-032-${idx + 1}`,
+        originOrderNo: "GM-2025020132",
+        purchaseNo: "PUR-032",
+        createdAt: yesterday,
+        ordererEmail: "olivia.bennett@example.com",
+        ordererName: "Olivia Bennett",
+        ordererPhone: "+1-555-0123",
+        recipientName: "Olivia Bennett",
+        recipientPhone: "+1-555-0123",
+        reason: "Changed my mind",
+        pickupTrackingNo: `1Z999AA1012345032${idx + 1}`,
+        status: { name: "REFUNDED", description: "Refunded" },
+      }) as (typeof mockReturnList.data)[number],
+  ),
+);
+
+mockExchangeDetail.push(
+  ...IE_GRADE_EXCHANGE_SCENARIOS.map(
+    (lines, idx) =>
+      ({
+        ...mockExchangeDetail[0],
+        exchangeId: `EXC-032-${idx + 1}`,
+        exchangeNo: `EXC-NO-20250201-032-${idx + 1}`,
+        claimId: `CLM-EXC-032-${idx + 1}`,
+        orderId: "ORD-20250201-032",
+        originOrderNo: "GM-2025020132",
+        wmsNo: `WMS-EXC-032-${idx + 1}`,
+        status: { name: "INSPECTED", description: "Inspected" },
+        claimFault: "OPERATION",
+        claimReason: "Defective - device not powering on",
+        claimRequesterType: "OMS_ADMIN",
+        claimCreatedBy: "cs.agent@example.com",
+        pickupRecipient: IE_US_RECIPIENT,
+        shipmentRecipient: IE_US_RECIPIENT,
+        items: lines.map(toIeGradeItem),
+        claimItems: lines.map((line, i) =>
+          toIeGradeClaimItem(line, `CI-EXC-032-${idx + 1}-${i + 1}`),
+        ),
+        shipments: [],
+      }) as unknown as (typeof mockExchangeDetail)[number],
+  ),
+);
+
+mockExchangeList.data.push(
+  ...IE_GRADE_EXCHANGE_SCENARIOS.map(
+    (_, idx) =>
+      ({
+        ...mockExchangeList.data[0],
+        brand: { name: "GENTLE_MONSTER", description: "Gentle Monster" },
+        channelType: { name: "GM_Official_US", description: "GM_Official_US" },
+        corporation: "US",
+        claimId: `CLM-EXC-032-${idx + 1}`,
+        orderId: "ORD-20250201-032",
+        exchangeId: `EXC-032-${idx + 1}`,
+        exchangeNo: `EXC-NO-20250201-032-${idx + 1}`,
+        exchangeShipmentNos: [],
+        originOrderNo: "GM-2025020132",
+        purchaseNo: "PUR-032",
+        createdAt: yesterday,
+        ordererEmail: "olivia.bennett@example.com",
+        ordererName: "Olivia Bennett",
+        ordererPhone: "+1-555-0123",
+        recipientName: "Olivia Bennett",
+        recipientPhone: "+1-555-0123",
+        pickupTrackingNo: `79464479032${idx + 1}`,
+        status: { name: "INSPECTED", description: "Inspected" },
+      }) as (typeof mockExchangeList.data)[number],
+  ),
+);
+
 const makeIeReshipment = (
   seq: number,
   status: { name: string; description: string },
@@ -5771,6 +6064,9 @@ export function getMockResponse(url: string, method: string = "GET"): unknown {
     // GM US INTELLIGENT EYEWEAR 시리얼 노출 (Shipped / Picking Requested 분할)
     if (orderId?.toLowerCase() === "ord-20250201-028")
       return mockIeSerialOrderDetail;
+    // IE 그레이딩 표시 확인용 (반품 3건 · 교환 3건)
+    if (orderId?.toLowerCase() === "ord-20250201-032")
+      return mockIeGradingOrderDetail;
     // GM KR IE Store Pickup (Completed / Pickup Requested / Prepared)
     if (orderId?.toLowerCase() === "ord-20250201-029")
       return mockIeStorePickupCompletedOrderDetail;

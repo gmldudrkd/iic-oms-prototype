@@ -719,33 +719,64 @@ export const LIST_COLUMNS_RETURN_DETAIL = [
 ];
 
 // Product Inspection Result columns
+// 등급(A~E) 중 수량이 있는 등급만 칩으로 노출. 0개인 등급은 그리지 않음 → D/E 미사용 브랜드도 짧게 유지
+const GRADE_ORDER = ["A", "B", "C", "D", "E"] as const;
+// 등급 배지 색상 (슬랙 #iic-oms-maker 그레이딩 UI 논의 시안 기준)
+const GRADE_COLORS: Record<string, string> = {
+  A: "#1565E0",
+  B: "#0F766E",
+  C: "#6D28D9",
+  D: "#B45309",
+  E: "#B91C1C",
+};
+
+const renderCellGradeChips = (params: GridRenderCellParams) => {
+  // 그레이딩 결과는 반품 Refunded (교환은 Inspected 이후) 상태에서만 노출, 그 외 "-"
+  if (params.row.gradeVisible === false) return <>-</>;
+
+  const summaries: Record<string, number> = params.row.gradeSummaries ?? {};
+  const quantity = Number(params.row.quantity) || 0;
+  const graded = GRADE_ORDER.filter((g) => (summaries[g] ?? 0) > 0);
+  const gradedTotal = graded.reduce((sum, g) => sum + (summaries[g] ?? 0), 0);
+  const uninspected = summaries.NONE ?? Math.max(quantity - gradedTotal, 0);
+
+  if (graded.length === 0 && uninspected === 0) return <>-</>;
+
+  return (
+    <div className="flex h-full items-center gap-[16px]">
+      {graded.map((g) => (
+        <span key={g} className="inline-flex items-center gap-[6px]">
+          <b
+            className="inline-flex h-[24px] w-[24px] items-center justify-center rounded-[6px] text-[13px] text-white"
+            style={{ backgroundColor: GRADE_COLORS[g] }}
+          >
+            {g}
+          </b>
+          <span className="tabular-nums">× {summaries[g]}</span>
+        </span>
+      ))}
+      {uninspected > 0 && (
+        <span className="inline-flex items-center gap-[6px]">
+          <b className="inline-flex h-[24px] items-center justify-center rounded-[6px] border border-solid border-[#c9ced5] px-[6px] text-[11px] text-[#555e69]">
+            NONE
+          </b>
+          <span className="tabular-nums">× {uninspected}</span>
+        </span>
+      )}
+    </div>
+  );
+};
+
 export const LIST_COLUMNS_PRODUCT_INSPECTION_RESULT = [
   { field: "productCode", headerName: "SAP Code", flex: 1, minWidth: 50 },
   { field: "productName", headerName: "SAP Name", flex: 1.5, minWidth: 100 },
   { field: "quantity", headerName: "Inspection Qty", flex: 1, minWidth: 75 },
   {
-    field: "returnGradeA",
-    headerName: "Grade A",
-    minWidth: 50,
-    renderCell: (row: GridRenderCellParams) => {
-      return <div>{row.row.gradeSummaries.A || "-"}</div>;
-    },
-  },
-  {
-    field: "returnGradeB",
-    headerName: "Grade B",
-    minWidth: 50,
-    renderCell: (row: GridRenderCellParams) => {
-      return <div>{row.row.gradeSummaries.B || "-"}</div>;
-    },
-  },
-  {
-    field: "returnGradeC",
-    headerName: "Grade C",
-    minWidth: 50,
-    renderCell: (row: GridRenderCellParams) => {
-      return <div>{row.row.gradeSummaries.C || "-"}</div>;
-    },
+    field: "gradeSummaries",
+    headerName: "Grade",
+    flex: 3,
+    minWidth: 160,
+    renderCell: renderCellGradeChips,
   },
 ];
 
